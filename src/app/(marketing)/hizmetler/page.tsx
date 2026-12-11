@@ -165,7 +165,7 @@ export default function HizmetlerPage() {
               BAP, TÜBİTAK, TÜSEB projeleriniz veya özel araştırmalarınız için analiz ihtiyaçlarınızı detaylandırarak laboratuvar formumuzu doldurun.
             </p>
             <Link 
-              href="/teklif-sepeti/form" 
+              href="/teklif-sepeti?form=hizmet" 
               className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-pink-600 to-cyan-600 hover:opacity-90 text-white px-8 py-4 rounded-2xl font-bold transition-all shadow-lg shadow-pink-600/20"
             >
               Detaylı Teklif Formunu Doldur <ArrowRight className="w-5 h-5" />

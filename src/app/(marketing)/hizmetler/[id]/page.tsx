@@ -144,13 +144,11 @@ export default function HizmetDetayPage() {
                 
                 <div className="flex flex-wrap gap-3 mt-6">
                   <a 
-                    href={`https://wa.me/905522207270?text=Merhaba,%20${hizmet.name}%20hizmeti%20için%20bilgi%20ve%20teklif%20almak%20istiyorum.`}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={`/teklif-sepeti?service=${encodeURIComponent(hizmet.slug)}`}
                     className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-xl font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-md"
                   >
                     <MessageCircle className="w-4 h-4" />
-                    Teklif İste (WhatsApp)
+                    Detaylı Teklif İste
                   </a>
 
                   <a 
@@ -305,13 +303,11 @@ export default function HizmetDetayPage() {
               
               <div className="flex justify-center gap-3">
                 <a 
-                  href={`https://wa.me/905522207270?text=Merhaba,%20${hizmet.name}%20hizmeti%20için%20özel%20teklif%20almak%20istiyorum.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`/teklif-sepeti?service=${encodeURIComponent(hizmet.slug)}`}
                   className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-xl font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/30"
                 >
                   <MessageCircle className="w-5 h-5" />
-                  WhatsApp ile Teklif İste
+                  Teklif Formunu Doldur
                 </a>
               </div>
             </section>

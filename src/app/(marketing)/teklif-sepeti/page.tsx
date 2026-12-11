@@ -1,53 +1,72 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { services } from "@/content/services";
+import { SERVICE_FIELDS, type FieldConfig } from "@/lib/service-fields";
 import { useProductQuoteCart, ProductCartPanel, formatProductItems, saveQuoteDraft } from "@/components/quote/product-quote-cart";
 import Link from "next/link";
 import Image from "next/image";
 import { Send, CheckCircle2, ArrowLeft, Building, User, Mail, Phone, FileText, ReceiptText, Wrench, Package, CheckSquare, Square, Upload, Info, MessageSquare } from "lucide-react";
 
 const ALL_SERVICES_40 = [
-  { id: "1", name: "1. Nükleik Asit ve Protein İzolasyonu" },
-  { id: "2", name: "2. Primer ve Oligonükleotid Tasarımı ve Sentezi" },
-  { id: "3", name: "3. Jel Elektroforezi" },
-  { id: "4", name: "4. Nükleik Asitlerde Miktar Tayini" },
-  { id: "5", name: "5. PCR Analizi" },
-  { id: "6", name: "6. Gerçek Zamanlı PCR (RT-PCR / qPCR)" },
-  { id: "7", name: "7. Sanger Dizileme" },
-  { id: "8", name: "8. Whole Genome Sequencing (WGS)" },
-  { id: "9", name: "9. Whole Exome Sequencing (WES)" },
-  { id: "10", name: "10. Targeted Sequencing" },
-  { id: "11", name: "11. Transkriptom Analizi (RNA-Seq)" },
-  { id: "12", name: "12. Shotgun Metagenomics" },
-  { id: "13", name: "13. 16S rRNA Analizi" },
-  { id: "14", name: "14. Western Blot Analizi" },
-  { id: "15", name: "15. ELISA Analizi" },
-  { id: "16", name: "16. Rekombinant Protein Analizi" },
-  { id: "17", name: "17. NGS Veri Analizi" },
-  { id: "18", name: "18. RNA-Seq Analizi" },
-  { id: "19", name: "19. Diferansiyel Gen Ekspresyonu" },
-  { id: "20", name: "20. Varyant Analizi" },
-  { id: "21", name: "21. Filogenetik Analiz" },
-  { id: "22", name: "22. Metagenomik Veri Analizi" },
-  { id: "23", name: "23. Proje Danışmanlığı" },
-  { id: "24", name: "24. Yerinde Hizmet Modülü" },
-  { id: "25", name: "25. Kurumsal ve Akademik Eğitimler" },
-  { id: "26", name: "26. Deney Tasarımı" },
-  { id: "27", name: "27. İstatistiksel Analiz" },
-  { id: "28", name: "28. Bilimsel Raporlama" },
-  { id: "29", name: "29. Yayın Danışmanlığı" },
-  { id: "30", name: "30. Oksidatif Stres Analizleri" },
-  { id: "31", name: "31. Biyokimya Test Analizleri" },
-  { id: "32", name: "32. Spesifik Test Analizleri" },
-  { id: "33", name: "33. ELISA Test Analizleri" },
-  { id: "34", name: "34. İmmünohistokimya (IHC) Boyama" },
-  { id: "35", name: "35. İlaç Geliştirme ve Toksisite Testleri" },
-  { id: "36", name: "36. Hücre Kültürü Tabanlı ELISA Uygulamaları" },
-  { id: "37", name: "37. Proliferasyon ve Migrasyon (Yara İyileşmesi) Deneyleri" },
-  { id: "38", name: "38. Genetik Mühendisliği ve Transfeksiyon Teknolojileri" },
-  { id: "39", name: "39. Kök Hücre Teknolojileri" },
-  { id: "40", name: "BİLGİ ALMAK İSTİYORUM" },
+  { id: "1", slug: "nukleik-asit-protein-izolasyonu", name: "1. Nükleik Asit ve Protein İzolasyonu" },
+  { id: "2", slug: "primer-tasarimi", name: "2. Primer ve Oligonükleotid Tasarımı ve Sentezi" },
+  { id: "3", slug: "jel-elektroforezi", name: "3. Jel Elektroforezi" },
+  { id: "4", slug: "nukleik-asitlerde-miktar-tayini", name: "4. Nükleik Asitlerde Miktar Tayini" },
+  { id: "5", slug: "pcr-analizi", name: "5. PCR Analizi" },
+  { id: "6", slug: "rt-pcr", name: "6. Gerçek Zamanlı PCR (RT-PCR / qPCR)" },
+  { id: "7", slug: "sanger-dizileme", name: "7. Sanger Dizileme" },
+  { id: "8", slug: "wgs", name: "8. Whole Genome Sequencing (WGS)" },
+  { id: "9", slug: "wes", name: "9. Whole Exome Sequencing (WES)" },
+  { id: "10", slug: "targeted-sequencing", name: "10. Targeted Sequencing" },
+  { id: "11", slug: "rna-seq", name: "11. Transkriptom Analizi (RNA-Seq)" },
+  { id: "12", slug: "shotgun-metagenomik", name: "12. Shotgun Metagenomics" },
+  { id: "13", slug: "16s-rrna", name: "13. 16S rRNA Analizi" },
+  { id: "14", slug: "western-blot", name: "14. Western Blot Analizi" },
+  { id: "15", slug: "elisa", name: "15. ELISA Analizi" },
+  { id: "16", slug: "rekombinant-protein-analizi", name: "16. Rekombinant Protein Analizi" },
+  { id: "17", slug: "ngs-veri-analizi", name: "17. NGS Veri Analizi" },
+  { id: "18", slug: "rna-seq-analizi", name: "18. RNA-Seq Analizi" },
+  { id: "19", slug: "diferansiyel-gen-ekspresyonu", name: "19. Diferansiyel Gen Ekspresyonu" },
+  { id: "20", slug: "varyant-analizi", name: "20. Varyant Analizi" },
+  { id: "21", slug: "filogenetik-analiz", name: "21. Filogenetik Analiz" },
+  { id: "22", slug: "metagenomik-veri-analizi", name: "22. Metagenomik Veri Analizi" },
+  { id: "23", slug: "proje-danismanlik", name: "23. Proje Danışmanlığı" },
+  { id: "24", slug: "yerinde-hizmet-modulu", name: "24. Yerinde Hizmet Modülü" },
+  { id: "25", slug: "kurumsal-ve-akademik-egitimler", name: "25. Kurumsal ve Akademik Eğitimler" },
+  { id: "26", slug: "deney-tasarimi", name: "26. Deney Tasarımı" },
+  { id: "27", slug: "istatistiksel-analiz", name: "27. İstatistiksel Analiz" },
+  { id: "28", slug: "bilimsel-raporlama", name: "28. Bilimsel Raporlama" },
+  { id: "29", slug: "yayin-danismanligi", name: "29. Yayın Danışmanlığı" },
+  { id: "30", slug: "oksidatif-stres-analizleri", name: "30. Oksidatif Stres Analizleri" },
+  { id: "31", slug: "biyokimya-test-analizleri", name: "31. Biyokimya Test Analizleri" },
+  { id: "32", slug: "spesifik-test-analizleri", name: "32. Spesifik Test Analizleri" },
+  { id: "33", slug: "elisa-test-analizleri", name: "33. ELISA Test Analizleri" },
+  { id: "34", slug: "immunohistokimya-ihc-boyama", name: "34. İmmünohistokimya (IHC) Boyama" },
+  { id: "35", slug: "ilac-gelistirme-toksisite", name: "35. İlaç Geliştirme ve Toksisite Testleri" },
+  { id: "36", slug: "hucre-kulturu-elisa", name: "36. Hücre Kültürü Tabanlı ELISA Uygulamaları" },
+  { id: "37", slug: "proliferasyon-migrasyon", name: "37. Proliferasyon ve Migrasyon (Yara İyileşmesi) Deneyleri" },
+  { id: "38", slug: "genetik-muhendisligi-transfeksiyon", name: "38. Genetik Mühendisliği ve Transfeksiyon Teknolojileri" },
+  { id: "39", slug: "kok-hucre-teknolojileri", name: "39. Kök Hücre Teknolojileri" },
+  { id: "40", slug: "bilgi", name: "BİLGİ ALMAK İSTİYORUM" },
 ];
+
+const INFO_FIELDS: FieldConfig[] = [
+  { name: "bilgiKonu", label: "Bilgi Almak İstediğiniz Konu / Kapsam", type: "text" },
+  { name: "bilgiMesaj", label: "Detaylı Sorunuz veya Mesajınız", type: "textarea" },
+];
+
+function getFields(id: string): FieldConfig[] {
+  if (id === "40") return INFO_FIELDS;
+  const slug = ALL_SERVICES_40.find(service => service.id === id)?.slug;
+  if (!slug) return [];
+  const configured = SERVICE_FIELDS[slug];
+  if (configured?.length) return configured;
+  const info = services.find(service => service.slug === slug)?.requiredInfo || [];
+  return Array.from(new Set(info)).map((label, index) => ({
+    name: `requiredInfo_${index}`, label, type: "text" as const,
+  }));
+}
 
 export default function TeklifSepetiPage() {
   const { items } = useProductQuoteCart();
@@ -57,6 +76,18 @@ export default function TeklifSepetiPage() {
   const [aktifForm, setAktifForm] = useState<"hizmet" | "sarf" | null>(null);
   const [selectedServiceIds, setSelectedServiceIds] = useState<string[]>([]);
   const [serviceDetails, setServiceDetails] = useState<Record<string, Record<string, any>>>({});
+
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    const slug = query.get("service");
+    const service = ALL_SERVICES_40.find(item => item.slug === slug);
+    if (service) {
+      setAktifForm("hizmet");
+      setSelectedServiceIds(prev => prev.includes(service.id) ? prev : [...prev, service.id]);
+    } else if (query.get("form") === "hizmet") {
+      setAktifForm("hizmet");
+    }
+  }, []);
 
   const [formData, setFormData] = useState({
     ad: "",
@@ -123,7 +154,12 @@ export default function TeklifSepetiPage() {
 
     const secilenHizmetlerMetin = selectedServiceIds.map((id, index) => {
       const s = ALL_SERVICES_40.find(item => item.id === id);
-      const details = Object.entries(serviceDetails[id] || {}).filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== "").map(([key, value]) => `   - ${key}: ${Array.isArray(value) ? value.join(", ") : String(value)}`).join("\n");
+      const answers = serviceDetails[id] || {};
+      const details = getFields(id).map(field => {
+        const value = answers[field.name];
+        const answer = Array.isArray(value) ? value.join(", ") : String(value ?? "");
+        return answer.trim() ? `   - ${field.label.replace(/\s*\*\s*$/, "")}: ${answer.trim()}` : "";
+      }).filter(Boolean).join("\n");
       return `${index + 1}. ${s?.name || id}${details ? `\n${details}` : ""}`;
     }).join("\n");
 
@@ -560,20 +596,30 @@ export default function TeklifSepetiPage() {
                                 <span className="w-2 h-2 rounded-full bg-pink-600" /> {srv?.name}
                               </h4>
 
-                              {id === "40" && (
-                                <div className="space-y-4 text-xs">
-                                  <div>
-                                    <label className="block font-bold text-gray-700 mb-1">Bilgi Almak İstediğiniz Konu / Kapsam:</label>
-                                    <input type="text" placeholder="Örn: Fiyatlandırma, süreç veya teknik detaylar hakkında..." value={d.bilgiKonu || ""} onChange={e => handleDetailChange(id, "bilgiKonu", e.target.value)} className="w-full bg-gray-50 border rounded-xl px-3 py-2 text-xs" />
-                                  </div>
-                                  <div>
-                                    <label className="block font-bold text-gray-700 mb-1">Detaylı Sorunuz veya Mesajınız:</label>
-                                    <textarea rows={3} placeholder="Merak ettiğiniz hususları detaylıca yazabilirsiniz..." value={d.bilgiMesaj || ""} onChange={e => handleDetailChange(id, "bilgiMesaj", e.target.value)} className="w-full bg-gray-50 border rounded-xl px-3 py-2 text-xs" />
-                                  </div>
-                                </div>
-                              )}
-
-                              {/* Diğer hizmet detay alanları */}
+                              <p className="text-xs text-gray-500">Teklifin doğru hazırlanabilmesi için bildiğiniz teknik bilgileri giriniz. Henüz belli olmayan alanları boş bırakabilirsiniz.</p>
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                {getFields(id).map(field => {
+                                  const inputId = `service-${id}-${field.name}`;
+                                  const value = d[field.name] ?? "";
+                                  const inputClass = "w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2.5 text-sm text-gray-900 focus:outline-none focus:border-pink-500 focus:bg-white";
+                                  return (
+                                    <div key={field.name} className={field.type === "textarea" ? "md:col-span-2" : ""}>
+                                      <label htmlFor={inputId} className="block text-xs font-semibold text-gray-700 mb-1.5">{field.label.replace(/\s*\*\s*$/, "")}</label>
+                                      {field.type === "select" ? (
+                                        <select id={inputId} value={value} onChange={e => handleDetailChange(id, field.name, e.target.value)} className={inputClass}>
+                                          <option value="">Seçiniz...</option>
+                                          {field.options?.map(option => <option key={option} value={option}>{option}</option>)}
+                                          {!field.options?.includes("Henüz belli değil") && <option value="Henüz belli değil">Henüz belli değil</option>}
+                                        </select>
+                                      ) : field.type === "textarea" ? (
+                                        <textarea id={inputId} rows={3} value={value} placeholder={field.placeholder} onChange={e => handleDetailChange(id, field.name, e.target.value)} className={inputClass} />
+                                      ) : (
+                                        <input id={inputId} type="text" value={value} placeholder={field.placeholder} onChange={e => handleDetailChange(id, field.name, e.target.value)} className={inputClass} />
+                                      )}
+                                    </div>
+                                  );
+                                })}
+                              </div>
                             </div>
                           );
                         })}

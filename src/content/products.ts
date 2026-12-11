@@ -1,3 +1,5 @@
+import importedProducts from "./imported-products.json";
+
 export type Product = {
   id: string;
   slug: string;
@@ -10,6 +12,10 @@ export type Product = {
   image?: string;
   whatIsIt?: string;
   whyUsed?: string;
+  brand?: string;
+  catalogCode?: string;
+  subCategory?: string;
+  source?: string;
 };
 
 export const productCategories = [
@@ -47,7 +53,7 @@ export const productCategories = [
   },
 ];
 
-export const products: Product[] = [
+const existingProducts: Product[] = [
   // --- 1. LABORATUVAR SARF MALZEMELERİ (PLASTİK VE CAM ÜRÜNLER) ---
   {
     id: "sarf-fipet-2-5",
@@ -1045,6 +1051,8 @@ export const products: Product[] = [
     image: "/images/products/ependorf tüp 1,5 ml.jpeg",
   }
 ];
+
+export const products: Product[] = [...existingProducts, ...importedProducts];
 
 export function getProductsByCategory(categorySlug: string): Product[] {
   return products.filter((p) => p.categorySlug === categorySlug);

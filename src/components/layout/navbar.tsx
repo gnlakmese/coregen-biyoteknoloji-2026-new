@@ -20,28 +20,14 @@ export function Navbar() {
   const productCount = productCartItems.length;
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [userRole, setUserRole] = useState<string>("guest");
   const [currentUser, setCurrentUser] = useState<any | null>(null);
   
   const closeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
 
-  const isHome = pathname === "/";
-
-  // Sayfa kaydırma dinleyicisi
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  // Keep navigation legible regardless of the hero background.
+  const transparentHeader = false;
 
   // Oturum açmış kullanıcıyı ve rolünü kontrol et
   useEffect(() => {
@@ -96,7 +82,7 @@ export function Navbar() {
     return "/musteri/profil";
   };
 
-  const headerStyle = isHome && !scrolled
+  const headerStyle = transparentHeader
     ? "bg-transparent text-white border-transparent" 
     : "bg-white/95 backdrop-blur-md text-gray-900 border-b border-gray-200 shadow-md";
 
@@ -110,27 +96,27 @@ export function Navbar() {
         İçeriğe atla
       </a>
 
-      <div className="container flex h-16 items-center justify-between gap-4 lg:h-20">
+      <div className="container flex h-16 items-center justify-between gap-2 lg:h-20">
         
         {/* Logo */}
         <Link 
           href="/" 
-          className="relative z-10 flex items-center gap-2.5 transition-transform hover:scale-105"
+          className="relative z-10 flex shrink-0 items-center gap-1.5 transition-transform hover:scale-105"
           style={{ textShadow: "none", boxShadow: "none" }}
         >
-          <Dna className={`w-7 h-7 ${isHome && !scrolled ? "text-white" : "text-pink-600"}`} style={{ filter: "none" }} />
+          <Dna className={`w-7 h-7 ${transparentHeader ? "text-white" : "text-pink-600"}`} style={{ filter: "none" }} />
           <span className="font-mono uppercase flex items-baseline">
-            <span className={`font-extrabold text-lg tracking-[0.15em] mr-2 ${isHome && !scrolled ? "text-white" : "text-gray-900"}`} style={{ textShadow: "none" }}>
+            <span className={`font-extrabold text-lg tracking-[0.15em] mr-2 ${transparentHeader ? "text-white" : "text-gray-900"}`} style={{ textShadow: "none" }}>
               COREGEN
             </span>
-            <span className={`font-light text-[10px] tracking-[0.2em] hidden min-[1700px]:inline-block ${isHome && !scrolled ? "text-white/80" : "text-gray-600"}`} style={{ textShadow: "none" }}>
+            <span className={`font-light text-[10px] tracking-[0.2em] hidden min-[1700px]:inline-block ${transparentHeader ? "text-white/80" : "text-gray-600"}`} style={{ textShadow: "none" }}>
               BİYOTEKNOLOJİ
             </span>
           </span>
         </Link>
 
         {/* Masaüstü Navigasyon */}
-        <nav aria-label="Ana menü" className="hidden 2xl:flex 2xl:items-center 2xl:gap-1">
+        <nav aria-label="Ana menü" className="hidden xl:flex xl:items-center xl:gap-0.5">
           {primaryNav.map((menu) => {
             const hasGroups = !!menu.groups?.length || menu.label === "Hizmetler";
             const isOpen = openMenu === menu.label;
@@ -150,8 +136,8 @@ export function Navbar() {
                   href={menu.href}
                   aria-expanded={hasGroups ? isOpen : undefined}
                   onFocus={() => hasGroups && setOpenMenu(menu.label)}
-                  className={`flex items-center gap-1.5 rounded-md px-1.5 py-2 text-sm font-bold transition-all ${
-                    isHome && !scrolled 
+                  className={`flex items-center gap-1 rounded-md px-1.5 py-2 text-xs 2xl:text-sm font-bold whitespace-nowrap transition-all ${
+                    transparentHeader 
                       ? "text-white hover:bg-white/10" 
                       : "text-gray-800 hover:bg-gray-100"
                   }`}
@@ -250,10 +236,11 @@ export function Navbar() {
         </nav>
 
         {/* Sağ Alan / Butonlar */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
+          <div className="xl:hidden"><WishNavLink compact /></div>
           {/* Hizmet Oluştur Butonu - Sadece Admin veya Personel Görür */}
           {(userRole === "admin" || userRole === "personel") && (
-            <Button variant="ghost" size="sm" asChild className={`hidden 2xl:flex items-center gap-1.5 ${isHome && !scrolled ? "text-white hover:bg-white/10" : "text-gray-700 hover:bg-gray-100"}`}>
+            <Button variant="ghost" size="sm" asChild className={`hidden min-[1800px]:flex items-center gap-1.5 ${transparentHeader ? "text-white hover:bg-white/10" : "text-gray-700 hover:bg-gray-100"}`}>
               <Link href="/admin/hizmet-olustur">
                 <PlusCircle className="h-4 w-4 text-pink-500" />
                 <span>Hizmet Oluştur</span>
@@ -261,7 +248,7 @@ export function Navbar() {
             </Button>
           )}
 
-          <Button variant="ghost" size="icon" asChild aria-label="Ara" className={`${isHome && !scrolled ? "hover:bg-white/10 text-white" : "hover:bg-gray-100 text-gray-700"}`} style={{ boxShadow: "none" }}>
+          <Button variant="ghost" size="icon" asChild aria-label="Ara" className={`${transparentHeader ? "hover:bg-white/10 text-white" : "hover:bg-gray-100 text-gray-700"}`} style={{ boxShadow: "none" }}>
             <Link href="/arama">
               <Search className="h-5 w-5" />
             </Link>
@@ -274,14 +261,14 @@ export function Navbar() {
               size="sm"
               asChild
               className={`hidden md:inline-flex items-center gap-1 font-bold text-xs px-2 py-3 rounded-xl transition-all ${
-                isHome && !scrolled
+                transparentHeader
                   ? "bg-white/10 border-white/20 text-white hover:bg-white/20"
                   : "bg-pink-50 border-pink-200 text-pink-700 hover:bg-pink-100"
               }`}
             >
               <Link href={getDashboardLink()}>
                 <User className="w-4 h-4" />
-                <span className="truncate max-w-[120px]">{currentUser.name || currentUser.email}</span>
+                <span className="hidden 2xl:inline truncate max-w-[120px]">{currentUser.name || currentUser.email}</span>
               </Link>
             </Button>
           ) : (
@@ -290,13 +277,13 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               className={`hidden md:inline-flex items-center gap-1.5 font-bold text-xs px-4 py-2.5 rounded-xl transition-all border ${
-                isHome && !scrolled
+                transparentHeader
                   ? "bg-white/10 border-white/20 text-white hover:bg-white/20"
                   : "bg-slate-100 border-slate-200 text-slate-800 hover:bg-slate-200"
               }`}
             >
               <User className="w-4 h-4" />
-              <span>Giriş Yap / Üye Ol</span>
+              <span className="hidden 2xl:inline">Giriş Yap / Üye Ol</span>
             </a>
           )}
 
@@ -310,13 +297,13 @@ export function Navbar() {
               setMobileOpen(false);
             }}
             className={`relative inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border p-2.5 text-xs font-bold transition-colors ${
-              isHome && !scrolled
+              transparentHeader
                 ? "bg-white/10 border-white/20 text-white hover:bg-white/20"
                 : "bg-pink-50 border-pink-200 text-pink-700 hover:bg-pink-100"
             }`}
           >
             <ShoppingCart className="h-5 w-5" aria-hidden="true" />
-            <span className="hidden 2xl:inline">Teklif Sepeti</span>
+            <span className="hidden min-[1700px]:inline">Teklif Sepeti</span>
             <span
               aria-hidden="true"
               className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-pink-600 px-1 text-[10px] font-bold leading-none text-white ring-2 ring-white"
@@ -333,8 +320,8 @@ export function Navbar() {
             href="https://wa.me/905522207270?text=Merhaba,%20web%20sitenizden%20hizmetleriniz%20hakkında%20bilgi%20ve%20teklif%20almak%20istiyorum."
             target="_blank"
             rel="noopener noreferrer"
-            className={`ml-1 hidden 2xl:inline-flex items-center gap-1 font-bold text-xs px-3 py-2 rounded-xl transition-all hover:scale-105 shadow-lg ${
-              isHome && !scrolled 
+            className={`ml-1 hidden min-[1700px]:inline-flex items-center gap-1 font-bold text-xs px-3 py-2 rounded-xl transition-all hover:scale-105 shadow-lg ${
+              transparentHeader 
                 ? "bg-white text-slate-900 hover:bg-slate-100" 
                 : "bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-600/30"
             }`}
@@ -347,7 +334,7 @@ export function Navbar() {
           <Button
             variant="ghost"
             size="icon"
-            className={`2xl:hidden ${isHome && !scrolled ? "hover:bg-white/10 text-white" : "hover:bg-gray-100 text-gray-700"}`}
+            className={`xl:hidden ${transparentHeader ? "hover:bg-white/10 text-white" : "hover:bg-gray-100 text-gray-700"}`}
             style={{ boxShadow: "none" }}
             aria-label="Menüyü aç"
             aria-expanded={mobileOpen}

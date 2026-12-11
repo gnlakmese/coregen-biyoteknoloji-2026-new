@@ -9,4 +9,4 @@ export const ornamentImage = (n:number) => `/images/wish-tree/ornament-${n}.svg`
 export const sources = ['instagram','instagram-story','whatsapp','linkedin','x','facebook','telegram','email','qr','organic'] as const;
 export type WishOrnament = { id:string; ornament:number };
 export type WishPublic = WishOrnament & {name:string|null; wish:string};
-export type WishStatus = {active:boolean; popup:boolean; banner:boolean; menu:boolean; opensAt:string; startsAt:string; serverNow:number; opened:boolean; total:number; ornaments:WishOrnament[]; wishes:WishPublic[]; more:boolean; nextOffset:number; featured:WishOrnament|null};
+export type WishStatus = {enabled?:boolean;active:boolean; popup:boolean; banner:boolean; menu:boolean; opensAt:string; startsAt:string; serverNow:number; opened:boolean; total:number; ornaments:WishOrnament[]; wishes:WishPublic[]; more:boolean; nextOffset:number; featured:WishOrnament|null};

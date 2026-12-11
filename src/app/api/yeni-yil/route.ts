@@ -15,7 +15,7 @@ export async function GET(request:Request){
  if(requested.success){const [row]=await prisma.$queryRaw<WishOrnament[]>`SELECT id,ornament FROM coregen_campaign.wishes WHERE id=${requested.data}::uuid`;featured=row||null;}
  if(isOpen) wishes=await prisma.$queryRaw<WishPublic[]>`SELECT id,ornament,name,wish FROM coregen_campaign.wishes WHERE public_ok AND approved ORDER BY created_at DESC,id LIMIT 25 OFFSET ${offset}`;
  }
- return json({active:s.active&&started(s)&&!isOpen,popup:s.popup,banner:s.banner,menu:s.menu,opensAt:s.opens_at.toISOString(),startsAt:s.starts_at.toISOString(),serverNow:Date.now(),opened:isOpen,total:Number(counter?.total||0),ornaments,wishes:wishes.slice(0,24),more:wishes.length>24,nextOffset:offset+24,featured});
+ return json({enabled:s.active,active:s.active&&started(s)&&!isOpen,popup:s.popup,banner:s.banner,menu:s.menu,opensAt:s.opens_at.toISOString(),startsAt:s.starts_at.toISOString(),serverNow:Date.now(),opened:isOpen,total:Number(counter?.total||0),ornaments,wishes:wishes.slice(0,24),more:wishes.length>24,nextOffset:offset+24,featured});
  }catch{return json({error:'unavailable'},503);}
 }
 export async function POST(request:Request){

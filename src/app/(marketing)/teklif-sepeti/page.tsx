@@ -123,21 +123,21 @@ export default function TeklifSepetiPage() {
 
     const secilenHizmetlerMetin = selectedServiceIds.map((id, index) => {
       const s = ALL_SERVICES_40.find(item => item.id === id);
-      const details = serviceDetails[id] ? JSON.stringify(serviceDetails[id]) : "";
-      return `${index + 1}. ${s?.name} ${details ? `(Detaylar: ${details})` : ""}`;
+      const details = Object.entries(serviceDetails[id] || {}).filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== "").map(([key, value]) => `   - ${key}: ${Array.isArray(value) ? value.join(", ") : String(value)}`).join("\n");
+      return `${index + 1}. ${s?.name || id}${details ? `\n${details}` : ""}`;
     }).join("\n");
 
-    const mesaj = `🔬 *YENİ LABORATUVAR HİZMET TEKLİF TALEBİ*\n\n` +
-      `👤 *Ad Soyad:* ${formData.ad} ${formData.soyad}\n` +
-      `🏢 *Kurum/Departman:* ${formData.kurum} / ${formData.departman}\n` +
-      `📧 *E-posta:* ${formData.email}\n` +
-      `📞 *Telefon:* ${formData.telefon}\n` +
-      `🧪 *Biyogüvenlik Riski:* ${formData.biyoguvenlikRiski === "var" ? "Evet (" + formData.biyoguvenlikAciklama + ")" : "Yok"}\n` +
-      `🎯 *Çalışmanın Amacı:* ${formData.amaci || "Belirtilmedi"}\n` +
-      `📝 *Açıklama:* ${formData.aciklama || "Belirtilmedi"}\n` +
-      `🧾 *Fatura VKN/TC & Adres:* ${formData.tcVkn} - ${formData.faturaAdresi}\n\n` +
-      `📋 *Seçilen Hizmetler ve Analizler:*\n${secilenHizmetlerMetin}\n\n` +
-      `🛒 *Ürün Sepetindeki Ekstra Ürünler:* ${formatProductItems(items)}`;
+    const mesaj = `*YENİ LABORATUVAR HİZMET TEKLİF TALEBİ*\n\n` +
+      `*Ad Soyad:* ${formData.ad} ${formData.soyad}\n` +
+      `*Kurum/Departman:* ${formData.kurum} / ${formData.departman}\n` +
+      `*E-posta:* ${formData.email}\n` +
+      `*Telefon:* ${formData.telefon}\n` +
+      `*Biyogüvenlik Riski:* ${formData.biyoguvenlikRiski === "var" ? "Evet (" + formData.biyoguvenlikAciklama + ")" : "Yok"}\n` +
+      `*Çalışmanın Amacı:* ${formData.amaci || "Belirtilmedi"}\n` +
+      `*Açıklama:* ${formData.aciklama || "Belirtilmedi"}\n` +
+      `*Fatura VKN/TC & Adres:* ${formData.tcVkn} - ${formData.faturaAdresi}\n\n` +
+      `*Seçilen Hizmetler ve Analizler:*\n${secilenHizmetlerMetin}\n\n` +
+      `*Ürün Sepetindeki Ekstra Ürünler:*${items.length ? "\n" : " "}${formatProductItems(items)}`;
 
     const url = saveQuoteDraft(mesaj);
     setPreparedUrl(url);
@@ -159,19 +159,19 @@ export default function TeklifSepetiPage() {
       return;
     }
 
-    const mesaj = `📦 *YENİ SARF MALZEME / CİHAZ TALEBİ*\n\n` +
-      `👤 *Ad Soyad:* ${sarfFormData.ad} ${sarfFormData.soyad}\n` +
-      `🏢 *Kurum/Departman:* ${sarfFormData.kurum} / ${sarfFormData.departman}\n` +
-      `📧 *E-posta:* ${sarfFormData.email}\n` +
-      `📞 *Telefon:* ${sarfFormData.telefon}\n\n` +
-      `🛒 *Teklif Sepetindeki Ürünler:*\n${formatProductItems(items)}\n\n` +
-      `📦 *Ek Ürün/Cihaz Adı:* ${sarfFormData.urunAdi || "Yok"}\n` +
-      `🏷️ *Markası:* ${sarfFormData.markasi}\n` +
-      `🔢 *Katalog Kodu:* ${sarfFormData.katalogKodu}\n` +
-      `📊 *Miktarı:* ${sarfFormData.miktari}\n` +
-      `🧪 *Reaksiyon/Örnek:* ${sarfFormData.reaksiyonOrnek || "Belirtilmedi"}\n` +
-      `🧾 *Fatura VKN/TC & Adres:* ${sarfFormData.tcVkn} - ${sarfFormData.faturaAdresi}\n` +
-      `📝 *Notlar:* ${sarfFormData.notlar || "Yok"}`;
+    const mesaj = `*YENİ SARF MALZEME / CİHAZ TALEBİ*\n\n` +
+      `*Ad Soyad:* ${sarfFormData.ad} ${sarfFormData.soyad}\n` +
+      `*Kurum/Departman:* ${sarfFormData.kurum} / ${sarfFormData.departman}\n` +
+      `*E-posta:* ${sarfFormData.email}\n` +
+      `*Telefon:* ${sarfFormData.telefon}\n\n` +
+      `*Teklif Sepetindeki Ürünler:*\n${formatProductItems(items)}\n\n` +
+      `*Ek Ürün/Cihaz Adı:* ${sarfFormData.urunAdi || "Yok"}\n` +
+      `*Markası:* ${sarfFormData.markasi}\n` +
+      `*Katalog Kodu:* ${sarfFormData.katalogKodu}\n` +
+      `*Miktarı:* ${sarfFormData.miktari}\n` +
+      `*Reaksiyon/Örnek:* ${sarfFormData.reaksiyonOrnek || "Belirtilmedi"}\n` +
+      `*Fatura VKN/TC & Adres:* ${sarfFormData.tcVkn} - ${sarfFormData.faturaAdresi}\n` +
+      `*Notlar:* ${sarfFormData.notlar || "Yok"}`;
 
     const url = saveQuoteDraft(mesaj);
     setPreparedUrl(url);
@@ -232,7 +232,7 @@ export default function TeklifSepetiPage() {
               >
                 <div className="relative w-44 h-44 rounded-2xl overflow-hidden shadow-md mb-4 border border-gray-100">
                   <Image
-                    src="/form-görsel/lab-hizmet-form.jpg"
+                    src="/form görsel/lab-hizmet-form.jpg"
                     alt="Laboratuvar Hizmet Talep Formu"
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -257,7 +257,7 @@ export default function TeklifSepetiPage() {
               >
                 <div className="relative w-44 h-44 rounded-2xl overflow-hidden shadow-md mb-4 border border-gray-100">
                   <Image
-                    src="/form-görsel/lab-sarf-cihaz-form.jpg"
+                    src="/form görsel/lab-sarf-cihaz-form.jpg"
                     alt="Sarf Malzeme ve Cihaz Talep Formu"
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"

@@ -10,6 +10,7 @@ export type Product = {
   features: string[];
   packaging: string;
   image?: string;
+  imageNote?: string;
   whatIsIt?: string;
   whyUsed?: string;
   brand?: string;
@@ -25,7 +26,7 @@ export const productCategories = [
     description: "Günlük laboratuvar çalışmalarınız için plastik pipet uçları, tüpler ve borosilikat cam laboratuvar malzemeleri.",
     href: "/urunler/kategori/laboratuvar-sarf-malzemeleri",
     slug: "laboratuvar-sarf-malzemeleri",
-    image: "/images/beher.jpeg",
+    image: "/images/sarf-malzemeleri.webp",
   },
   {
     icon: "TestTube",
@@ -33,7 +34,7 @@ export const productCategories = [
     description: "Genetik analizler, nükleik asit ekstraksiyon kitleri, master mixler ve moleküler biyoloji çözümleri.",
     href: "/urunler/kategori/pcr-kitleri",
     slug: "pcr-kitleri",
-    image: "/images/pipet ucu- steril.jpeg",
+    image: "/images/pcr-kitleri.avif",
   },
   {
     icon: "FlaskConical",
@@ -41,7 +42,7 @@ export const productCategories = [
     description: "Analitik testleriniz ve moleküler biyoloji çalışmalarınız için saf kimyasallar, tampon çözeltiler ve besiyerleri.",
     href: "/urunler/kategori/kimyasallar-ve-reaktifler",
     slug: "kimyasallar-ve-reaktifler",
-    image: "/images/products/Reaktif şişesi- cam 500 ml.jpeg",
+    image: "/images/lab-kimyasallari.jpg",
   },
   {
     icon: "Cpu",
@@ -49,7 +50,7 @@ export const productCategories = [
     description: "Yüksek teknolojiye sahip mekanik pipetler, santrifüjler, termal siklerler ve karıştırma sistemleri.",
     href: "/urunler/kategori/laboratuvar-cihazlari",
     slug: "laboratuvar-cihazlari",
-    image: "/images/balon joje.jpeg",
+    image: "/images/lab-cihazlari.webp",
   },
 ];
 
@@ -64,7 +65,8 @@ const existingProducts: Product[] = [
     description: "Hassas moleküler biyoloji çalışmaları için aerosol kontaminasyonunu önleyen filtreli steril pipet ucu.",
     features: ["0.1–2.5 µl hacim aralığı", "DNaz, RNaz ve Pyrogen içermez", "Düşük tutunma özelliği"],
     packaging: "96 adet/rack",
-    image: "/images/products/pipet ucu- steril.jpeg",
+    image: "/product/pipet ucu- steril.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
     whatIsIt: "Çok küçük hacimli sıvı aktarımlarında çapraz bulaşmayı önleyen filtreli uç.",
     whyUsed: "Hassas moleküler analizlerde aerosol bariyeri oluşturmak için kullanılır.",
   },
@@ -77,7 +79,8 @@ const existingProducts: Product[] = [
     description: "PCR ve genetik çalışmalar için kontaminasyonu önleyici racked steril filtreli pipet ucu.",
     features: ["0.5–10 µl hacim aralığı", "Steril ve saf polipropilen yapı"],
     packaging: "96 adet/rack",
-    image: "/images/products/pipet ucu- steril.jpeg",
+    image: "/product/pipet ucu- steril.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-fipet-20",
@@ -88,7 +91,8 @@ const existingProducts: Product[] = [
     description: "Hassas sıvı transferleri için özel tasarlanmış filtreli steril pipet ucu.",
     features: ["2–20 µl hacim aralığı", "Yüksek şeffaflık"],
     packaging: "96 adet/rack",
-    image: "/images/products/pipet ucu- steril.jpeg",
+    image: "/product/pipet ucu- steril.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-fipet-50",
@@ -99,7 +103,8 @@ const existingProducts: Product[] = [
     description: "Optimum akışkanlık ve sızdırmazlık sağlayan laboratuvar sarf malzemesi.",
     features: ["5–50 µl hacim aralığı", "DNaz/RNaz free"],
     packaging: "96 adet/rack",
-    image: "/images/products/pipet ucu- steril.jpeg",
+    image: "/product/pipet ucu- steril.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-fipet-100",
@@ -110,7 +115,8 @@ const existingProducts: Product[] = [
     description: "Biyoteknolojik uygulamalar ve rutin testler için yüksek kaliteli filtreli uç.",
     features: ["10–100 µl hacim aralığı", "Otokotlanabilir rack ambalaj"],
     packaging: "96 adet/rack",
-    image: "/images/products/pipet ucu- steril.jpeg",
+    image: "/product/pipet ucu- steril.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-fipet-200",
@@ -121,7 +127,8 @@ const existingProducts: Product[] = [
     description: "Standart mikropipetlerle tam uyumlu, sıvı kalıntısını en aza indiren filtreli uç.",
     features: ["20–200 µl hacim aralığı", "Düşük tutunma yüzeyi"],
     packaging: "96 adet/rack",
-    image: "/images/products/pipet ucu- steril.jpeg",
+    image: "/product/pipet ucu- steril.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-fipet-1000",
@@ -132,7 +139,8 @@ const existingProducts: Product[] = [
     description: "Büyük hacimli transferlerde aerosol kaçışını engelleyen uzun tip filtreli uç.",
     features: ["100–1000 µl hacim aralığı", "Steril"],
     packaging: "96 adet/rack",
-    image: "/images/products/pipet ucu- steril.jpeg",
+    image: "/product/pipet ucu- steril.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-std-10",
@@ -143,7 +151,8 @@ const existingProducts: Product[] = [
     description: "Genel laboratuvar sıvı transferleri için ekonomik ve güvenilir standart pipet ucu.",
     features: ["10 µl kapasite", "Şeffaf/Sarı renk seçenekleri"],
     packaging: "1000 adet/paket",
-    image: "/images/products/pipet ucu- steril.jpeg",
+    image: "/product/pipet ucu- steril olmayan.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-std-200",
@@ -154,7 +163,8 @@ const existingProducts: Product[] = [
     description: "Yüksek uyumluluğa sahip standart sarf mikropipet ucu.",
     features: ["200 µl kapasite", "Esnek ve dayanıklı polipropilen"],
     packaging: "1000 adet/paket",
-    image: "/images/products/pipet ucu- steril.jpeg",
+    image: "/product/pipet ucu- steril olmayan.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-std-1000",
@@ -165,7 +175,8 @@ const existingProducts: Product[] = [
     description: "Geniş hacimli günlük laboratuvar transferleri için mavi tip standart pipet ucu.",
     features: ["1000 µl kapasite", "Mavi renk kodlu"],
     packaging: "1000 adet/paket",
-    image: "/images/products/pipet ucu- steril.jpeg",
+    image: "/product/pipet ucu- steril olmayan.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-falcon-15",
@@ -176,7 +187,8 @@ const existingProducts: Product[] = [
     description: "Konik dipli, vidalı kapaklı yüksek hız dayanımlı santrifüj tüpü.",
     features: ["15 ml hacim", "Net derecelendirme çizgileri ve yazı alanı"],
     packaging: "50'li poşet",
-    image: "/images/products/falkon tüp- 50 ml.jpeg",
+    image: "/product/falkon tüp steril 15ml.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-falcon-50",
@@ -187,7 +199,8 @@ const existingProducts: Product[] = [
     description: "Numune toplama ve saklama için yüksek dayanımlı steril falcon tüpü.",
     features: ["50 ml hacim", "Sızdırmaz kapak mekanizması"],
     packaging: "50'li poşet",
-    image: "/images/products/falkon tüp- 50 ml.jpeg",
+    image: "/product/falkon tüp- 50 ml.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-epp-1-5",
@@ -198,7 +211,8 @@ const existingProducts: Product[] = [
     description: "Ekstraksiyon ve saklama süreçleri için güvenli kilitli kapaklı eppendorf tüpü.",
     features: ["1.5 ml hacim", "Otokotlanabilir saf polipropilen"],
     packaging: "500 adet/paket",
-    image: "/images/products/ependorf tüp 1,5 ml.jpeg",
+    image: "/product/ependorf tüp 1,5 ml.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-epp-2-0",
@@ -209,7 +223,8 @@ const existingProducts: Product[] = [
     description: "Daha yüksek hacimli örnek saklama işlemleri için kilitli kapaklı mikrotüp.",
     features: ["2.0 ml hacim", "Sızdırmaz kapak"],
     packaging: "500 adet/paket",
-    image: "/images/products/ependorf tüp 1,5 ml.jpeg",
+    image: "/product/ependorf tüp 2ml.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-petri",
@@ -220,7 +235,8 @@ const existingProducts: Product[] = [
     description: "Mikrobiyolojik kültür ve ekim çalışmaları için şeffaf optik kalitede petri kutusu.",
     features: ["90x15 mm standart ölçü", "EO sterilize"],
     packaging: "500 adet/koli",
-    image: "/images/products/petri kutusu.jpeg",
+    image: "/product/petri kutusu.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-serolojik-1",
@@ -231,7 +247,8 @@ const existingProducts: Product[] = [
     description: "Hücre kültürü ve sıvı transferleri için dereceli steril serolojik pipet.",
     features: ["1 ml hacim", "Pyrogen içermez, tekli steril paket"],
     packaging: "100 adet/kutu",
-    image: "/images/products/serolojik pipet.jpeg",
+    image: "/product/serolojik pipet.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-serolojik-2",
@@ -242,7 +259,8 @@ const existingProducts: Product[] = [
     description: "Hassas sıvı aktarımları için tekli paketlenmiş steril serolojik pipet.",
     features: ["2 ml hacim", "Negatif derecelendirme"],
     packaging: "100 adet/kutu",
-    image: "/images/products/serolojik pipet.jpeg",
+    image: "/product/serolojik pipet.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-serolojik-5",
@@ -253,7 +271,8 @@ const existingProducts: Product[] = [
     description: "Yüksek şeffaflığa sahip laboratuvar tipi steril serolojik pipet.",
     features: ["5 ml hacim", "Steril"],
     packaging: "100 adet/kutu",
-    image: "/images/products/serolojik pipet.jpeg",
+    image: "/product/serolojik pipet.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-serolojik-10",
@@ -264,7 +283,8 @@ const existingProducts: Product[] = [
     description: "Genel laboratuvar sıvı dolum ve transfer işlemleri için ideal.",
     features: ["10 ml hacim", "Tekli peel-pack ambalaj"],
     packaging: "100 adet/kutu",
-    image: "/images/products/serolojik pipet.jpeg",
+    image: "/product/serolojik pipet.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-serolojik-25",
@@ -275,7 +295,8 @@ const existingProducts: Product[] = [
     description: "Büyük hacimli hücre kültürü besiyeri aktarımları için steril pipet.",
     features: ["25 ml hacim", "Yüksek doğruluk oranı"],
     packaging: "50 adet/kutu",
-    image: "/images/products/serolojik pipet.jpeg",
+    image: "/product/serolojik pipet.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-serolojik-50",
@@ -286,7 +307,8 @@ const existingProducts: Product[] = [
     description: "Geniş hacimli sıvılar için özel tasarlanmış tekli ambalajlı steril pipet.",
     features: ["50 ml hacim", "Steril"],
     packaging: "30 adet/kutu",
-    image: "/images/products/serolojik pipet.jpeg",
+    image: "/product/serolojik pipet.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-deep-well",
@@ -297,7 +319,8 @@ const existingProducts: Product[] = [
     description: "Yüksek verimli numune saklama ve ekstraksiyon süreçleri için V-dipi derin kuyu pleyti.",
     features: ["96 kuyucuk", "2.2 ml hacim", "V-dipi taban"],
     packaging: "5 adet/paket",
-    image: "/images/products/96- PCR Plate- şeffaf.jpeg",
+    image: "/images/sarf-malzemeleri.webp",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "sarf-pcr-plate",
@@ -308,7 +331,8 @@ const existingProducts: Product[] = [
     description: "Thermal sikler cihazları ile tam uyumlu yüksek ısı transferli 96'lı pleyt.",
     features: ["96 kuyucuk", "İnce duvarlı optik yapı"],
     packaging: "10 adet/paket",
-    image: "/images/products/96- PCR Plate- şeffaf.jpeg",
+    image: "/product/96- PCR Plate- şeffaf.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     id: "sarf-lam-lamel",
@@ -319,7 +343,8 @@ const existingProducts: Product[] = [
     description: "Işık mikroskopisi çalışmalarında preparat hazırlamak için yüksek kaliteli cam set.",
     features: ["Standart mikroskop ölçüleri", "Temiz kenar kesim"],
     packaging: "50'li lam / 100'lü lamel kutu",
-    image: "/images/products/beher.jpeg",
+    image: "/product/lam v e lamel setleri.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   // Cam Malzemeler (Sarf Malzemeleri Altında)
   {
@@ -331,7 +356,8 @@ const existingProducts: Product[] = [
     description: "Isıya ve kimyasallara dayanıklı borosilikat 3.3 cam laboratuvar beheri.",
     features: ["50 ml hacim", "Yüksek ısı şoku direnci"],
     packaging: "Tekli kutu",
-    image: "/images/products/beher.jpeg",
+    image: "/product/beher.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     slug: "borosilikat-cam-beher-100ml",
@@ -342,7 +368,8 @@ const existingProducts: Product[] = [
     description: "Dereceli alçak form borosilikat cam beher.",
     features: ["100 ml hacim", "Net hacim çizgileri"],
     packaging: "Tekli kutu",
-    image: "/images/products/beher.jpeg",
+    image: "/product/beher.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     slug: "borosilikat-cam-beher-250ml",
@@ -353,7 +380,8 @@ const existingProducts: Product[] = [
     description: "Rutin laboratuvar ısıtma ve karıştırma işlemleri için cam beher.",
     features: ["250 ml hacim", "Damlatmasız ağızlık"],
     packaging: "Tekli kutu",
-    image: "/images/products/beher.jpeg",
+    image: "/product/beher.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     slug: "borosilikat-cam-beher-500ml",
@@ -364,7 +392,8 @@ const existingProducts: Product[] = [
     description: "Orta hacimli çözelti hazırlama için borosilikat cam kap.",
     features: ["500 ml hacim", "Isıya dayanıklı"],
     packaging: "Tekli kutu",
-    image: "/images/products/beher.jpeg",
+    image: "/product/beher.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     slug: "borosilikat-cam-beher-1000ml",
@@ -375,7 +404,8 @@ const existingProducts: Product[] = [
     description: "Büyük hacimli sıvı yönetimi için 1 litrelik cam beher.",
     features: ["1000 ml hacim", "Dereceli"],
     packaging: "Tekli kutu",
-    image: "/images/products/beher.jpeg",
+    image: "/product/beher.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     slug: "borosilikat-cam-beher-2000ml",
@@ -386,7 +416,8 @@ const existingProducts: Product[] = [
     description: "Endüstriyel ve büyük ölçekli laboratuvar hazırlıkları için cam beher.",
     features: ["2000 ml hacim", "Borosilikat 3.3"],
     packaging: "Tekli kutu",
-    image: "/images/products/beher.jpeg",
+    image: "/product/beher.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     slug: "borosilikat-cam-erlenmayer-100ml",
@@ -397,7 +428,8 @@ const existingProducts: Product[] = [
     description: "Titrasyon ve kültür hazırlama süreçleri için dar boyunlu konik cam erlen.",
     features: ["100 ml hacim", "Sıçramayı önleyen konik yapı"],
     packaging: "Tekli kutu",
-    image: "/images/products/erlen.jpeg",
+    image: "/product/erlen.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     slug: "borosilikat-cam-erlenmayer-250ml",
@@ -408,7 +440,8 @@ const existingProducts: Product[] = [
     description: "Mikrobiyolojik ve kimyasal reaksiyonlar için standart erlenmayer.",
     features: ["250 ml hacim", "Borosilikat cam"],
     packaging: "Tekli kutu",
-    image: "/images/products/erlen.jpeg",
+    image: "/product/erlen.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     slug: "borosilikat-cam-erlenmayer-500ml",
@@ -419,7 +452,8 @@ const existingProducts: Product[] = [
     description: "Orta boy çözelti hazırlama ve çalkalama işlemleri için cam erlen.",
     features: ["500 ml hacim", "Net dereceler"],
     packaging: "Tekli kutu",
-    image: "/images/products/erlen.jpeg",
+    image: "/product/erlen.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     slug: "borosilikat-cam-erlenmayer-1000ml",
@@ -430,7 +464,8 @@ const existingProducts: Product[] = [
     description: "Geniş hacimli solüsyon saklama ve kimyasal işlemler için erlen.",
     features: ["1000 ml hacim", "Isıya dayanıklı"],
     packaging: "Tekli kutu",
-    image: "/images/products/erlen.jpeg",
+    image: "/product/erlen.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     slug: "borosilikat-cam-balon-joje-100ml",
@@ -441,7 +476,8 @@ const existingProducts: Product[] = [
     description: "Hassas konsantrasyonda çözelti hazırlamak için kalibre edilmiş ölçü balon jojesi.",
     features: ["100 ml hacim", "A sınıfı kalibrasyon hassasiyeti"],
     packaging: "Tekli kutu",
-    image: "/images/products/balon joje.jpeg",
+    image: "/product/balon joje.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     slug: "borosilikat-cam-balon-joje-250ml",
@@ -452,7 +488,8 @@ const existingProducts: Product[] = [
     description: "Analitik kimyada standart çözelti hazırlamak için tek çizgili balon joje.",
     features: ["250 ml hacim", "Plastik tıpalı sızdırmaz boyun"],
     packaging: "Tekli kutu",
-    image: "/images/products/balon joje.jpeg",
+    image: "/product/balon joje.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     slug: "borosilikat-cam-balon-joje-500ml",
@@ -463,7 +500,8 @@ const existingProducts: Product[] = [
     description: "Yüksek hassasiyetli sıvı hacmi ayarlama ve saklama balonu.",
     features: ["500 ml hacim", "Kalibre edilmiş cam"],
     packaging: "Tekli kutu",
-    image: "/images/products/balon joje.jpeg",
+    image: "/product/balon joje.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     slug: "borosilikat-cam-balon-joje-1000ml",
@@ -474,7 +512,8 @@ const existingProducts: Product[] = [
     description: "1 litrelik hacim ayarlı analitik laboratuvar balon jojesi.",
     features: ["1000 ml hacim", "Borosilikat cam"],
     packaging: "Tekli kutu",
-    image: "/images/products/balon joje.jpeg",
+    image: "/product/balon joje.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     slug: "reaktif-sisesi-250ml",
@@ -485,7 +524,8 @@ const existingProducts: Product[] = [
     description: "Kimyasalları güvenle saklamak için sızdırmaz kapaklı cam şişe.",
     features: ["250 ml hacim", "Amber veya şeffaf seçenek"],
     packaging: "Tekli kutu",
-    image: "/images/products/Reaktif şişesi- cam 500 ml.jpeg",
+    image: "/product/Reaktif şişesi- cam 250 ml.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     slug: "reaktif-sisesi-500ml",
@@ -496,7 +536,8 @@ const existingProducts: Product[] = [
     description: "Işığa duyarlı veya standart reaktifler için vidalı kapaklı reaktif şişesi.",
     features: ["500 ml hacim", "Sızdırmaz halkalı kapak"],
     packaging: "Tekli kutu",
-    image: "/images/products/Reaktif şişesi- cam 500 ml.jpeg",
+    image: "/product/Reaktif şişesi- cam 500 ml.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     slug: "reaktif-sisesi-1000ml",
@@ -507,7 +548,8 @@ const existingProducts: Product[] = [
     description: "1 litrelik geniş kapasiteli borosilikat cam reaktif saklama şişesi.",
     features: ["1000 ml hacim", "Dayanıklı cam yapı"],
     packaging: "Tekli kutu",
-    image: "/images/products/Reaktif şişesi- cam 500 ml.jpeg",
+    image: "/product/Reaktif şişesi- cam 1000 ml.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
   {
     slug: "dereceli-silindir-mezur",
@@ -518,7 +560,8 @@ const existingProducts: Product[] = [
     description: "Sıvı hacimlerini kademeli olarak ölçmek için altıgen tabanlı dereceli silindir.",
     features: ["Çeşitli hacim seçenekleri (10ml - 1000ml)", "Net ölçü çizgileri"],
     packaging: "Tekli kutu",
-    image: "/images/products/erlen.jpeg",
+    image: "/product/cam mezürler.jpeg",
+    imageNote: "Ürün ailesi görseli; boyut veya model farklılık gösterebilir.",
   },
 
   // --- 2. PCR KİTLERİ VE MOLEKÜLER BİYOLOJİ ---
@@ -531,7 +574,8 @@ const existingProducts: Product[] = [
     description: "Rutin PCR ve genotipleme çalışmaları için optimize edilmiş hazır master mix çözeltisi.",
     features: ["Taq Polimeraz ve dNTP içerir", "Yüksek amplifikasyon verimliliği"],
     packaging: "500 reaksiyon",
-    image: "/images/products/96- PCR Plate- şeffaf.jpeg",
+    image: "/images/pcr-kitleri.avif",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "pcr-qpcr-mix",
@@ -542,7 +586,8 @@ const existingProducts: Product[] = [
     description: "Gen ifadesi analizi ve kantitatif PCR uygulamaları için yüksek duyarlılıklı floresan master mix.",
     features: ["Yüksek hassasiyet", "Tüm real-time cihazlarla uyumlu"],
     packaging: "2 ml (200 reaksiyon)",
-    image: "/images/products/PCR Tüpü 0,2 ml.jpeg",
+    image: "/images/pcr-kitleri.avif",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "pcr-gdn-kiti",
@@ -553,7 +598,8 @@ const existingProducts: Product[] = [
     description: "Çeşitli biyolojik örneklerden yüksek verim ve saflıkta gDNA izolasyon kiti.",
     features: ["Hızlı protokol", "Yüksek DNA saflığı"],
     packaging: "50 prep / 250 prep",
-    image: "/images/products/ependorf tüp 1,5 ml.jpeg",
+    image: "/images/pcr-kitleri.avif",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "pcr-viral-rna",
@@ -564,7 +610,8 @@ const existingProducts: Product[] = [
     description: "Sıvı biyolojik örneklerden viral nükleik asit eldesi için optimize edilmiş kit.",
     features: ["Kritik patojen tespiti için yüksek geri kazanım"],
     packaging: "50 prep",
-    image: "/images/products/ependorf tüp 1,5 ml.jpeg",
+    image: "/images/pcr-kitleri.avif",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "pcr-miniprep",
@@ -575,7 +622,8 @@ const existingProducts: Product[] = [
     description: "Bakteriyel kültürlerden saf plasmid DNA saflaştırma kiti.",
     features: ["Spin kolon teknolojisi", "Hızlı ve güvenilir"],
     packaging: "50 prep",
-    image: "/images/products/ependorf tüp 1,5 ml.jpeg",
+    image: "/images/pcr-kitleri.avif",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "pcr-gel-ekstraksiyon",
@@ -586,7 +634,8 @@ const existingProducts: Product[] = [
     description: "Agaroz jelden DNA bantlarının kesilip saflaştırılması ve PCR ürünlerinin temizlenmesi için.",
     features: ["Yüksek geri kazanım verimi"],
     packaging: "50 prep",
-    image: "/images/products/ependorf tüp 1,5 ml.jpeg",
+    image: "/images/pcr-kitleri.avif",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "pcr-elisa-kit",
@@ -597,7 +646,8 @@ const existingProducts: Product[] = [
     description: "Hassas immünolojik tayinler ve protein konsantrasyon ölçümleri için ELISA kitleri.",
     features: ["Yüksek spesifite ve duyarlılık"],
     packaging: "96 test / plaka",
-    image: "/images/products/96- PCR Plate- şeffaf.jpeg",
+    image: "/images/pcr-kitleri.avif",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
 
   // --- 3. KİMYASALLAR VE REAKTİFLER (15 Adet Genişletilmiş Liste) ---
@@ -610,7 +660,8 @@ const existingProducts: Product[] = [
     description: "Nükleik asitlerin elektroforezinde yüksek çözünürlük sağlayan saf moleküler biyoloji sınıfı agaroz.",
     features: ["Düşük elektroforez arka planı", "Yüksek jel mukavemeti", "Hızlı donma özelliği"],
     packaging: "100 g",
-    image: "/images/products/beher.jpeg",
+    image: "/images/lab-kimyasallari.jpg",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "kim-2",
@@ -621,7 +672,8 @@ const existingProducts: Product[] = [
     description: "DNA ve RNA saklama ile çözme işlemlerinde kullanılan steril ve nükleaz içermeyen tampon çözelti.",
     features: ["Steril ve kullanıma hazır", "pH 8.0 stabilizasyonu", "Nükleaz içermez"],
     packaging: "500 ml",
-    image: "/images/products/Reaktif şişesi- cam 500 ml.jpeg",
+    image: "/images/lab-kimyasallari.jpg",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "kim-3",
@@ -632,7 +684,8 @@ const existingProducts: Product[] = [
     description: "Nükleik asit çöktürme ve laboratuvar yüzey/cihaz temizliği için yüksek saflıkta etanol.",
     features: ["%99.9 saf", "Düşük kalıntı oranı"],
     packaging: "2.5 L",
-    image: "/images/products/Reaktif şişesi- cam 500 ml.jpeg",
+    image: "/images/lab-kimyasallari.jpg",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "kim-4",
@@ -643,7 +696,8 @@ const existingProducts: Product[] = [
     description: "DNA ve RNA ekstraksiyon protokollerinde çökeltme amacıyla kullanılan saf izopropanol.",
     features: ["Nükleaz içermez", "Yüksek saflık"],
     packaging: "1 L",
-    image: "/images/products/Reaktif şişesi- cam 500 ml.jpeg",
+    image: "/images/lab-kimyasallari.jpg",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "kim-5",
@@ -654,7 +708,8 @@ const existingProducts: Product[] = [
     description: "Hücre yıkama, sulandırma ve biyolojik deneylerde kullanılan fizyolojik fosfat tamponlu tuz çözeltisi.",
     features: ["pH 7.4", "Steril ve süzülmüş"],
     packaging: "1 L",
-    image: "/images/products/Reaktif şişesi- cam 500 ml.jpeg",
+    image: "/images/lab-kimyasallari.jpg",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "kim-6",
@@ -665,7 +720,8 @@ const existingProducts: Product[] = [
     description: "Tampon çözelti hazırlamada kullanılan yüksek saflıkta Tris(hidroksimetil)aminometan tozu.",
     features: ["%99.9 saflık", "Ağır metal içermez"],
     packaging: "500 g",
-    image: "/images/products/beher.jpeg",
+    image: "/images/lab-kimyasallari.jpg",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "kim-7",
@@ -676,7 +732,8 @@ const existingProducts: Product[] = [
     description: "Nükleazları inaktive etmek için şelatlayıcı ajan olarak kullanılan analitik saflıkta EDTA.",
     features: ["Metal iyonlarını bağlama özelliği", "Kolay çözünür"],
     packaging: "250 g",
-    image: "/images/products/beher.jpeg",
+    image: "/images/lab-kimyasallari.jpg",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "kim-8",
@@ -687,7 +744,8 @@ const existingProducts: Product[] = [
     description: "Protein denatürasyonu ve elektroforez süreçleri için sodyum dodesil sülfat çözeltisi.",
     features: ["Elektroforez kalitesinde", "Kullanıma hazır sıvı form"],
     packaging: "500 ml",
-    image: "/images/products/Reaktif şişesi- cam 500 ml.jpeg",
+    image: "/images/lab-kimyasallari.jpg",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "kim-9",
@@ -698,7 +756,8 @@ const existingProducts: Product[] = [
     description: "Ekstraksiyon sırasında proteinleri parçalamak için kullanılan geniş spektrumlu endopeptidaz enzim.",
     features: ["Yüksek enzim aktivitesi", "Stabil liyofilize form"],
     packaging: "100 mg / 1 g",
-    image: "/images/products/ependorf tüp 1,5 ml.jpeg",
+    image: "/images/lab-kimyasallari.jpg",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "kim-10",
@@ -709,7 +768,8 @@ const existingProducts: Product[] = [
     description: "Bakteri (E. coli) kültivasyon ve çoğaltma işlemlerinde kullanılan standart Luria-Bertani besiyeri tozu.",
     features: ["Kolay hazırlanan formül", "Bakteri gelişimine uygun besin dengesi"],
     packaging: "500 g",
-    image: "/images/products/beher.jpeg",
+    image: "/images/lab-kimyasallari.jpg",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "kim-11",
@@ -720,7 +780,8 @@ const existingProducts: Product[] = [
     description: "Petri kutusu ve katı besiyeri hazırlamak için yüksek mukavemetli saf agar tozu.",
     features: ["Optimum jelleşme sıcaklığı", "Berrak jel görünümü"],
     packaging: "500 g",
-    image: "/images/products/beher.jpeg",
+    image: "/images/lab-kimyasallari.jpg",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "kim-12",
@@ -731,7 +792,8 @@ const existingProducts: Product[] = [
     description: "Enzim saklama koşullarında (stok solüsyonlar) kriyoprotektan olarak kullanılan saf gliserin.",
     features: ["%99 anhidröz", "Yüksek saflık"],
     packaging: "1 L",
-    image: "/images/products/Reaktif şişesi- cam 500 ml.jpeg",
+    image: "/images/lab-kimyasallari.jpg",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "kim-13",
@@ -742,7 +804,8 @@ const existingProducts: Product[] = [
     description: "pH ayarlama ve asit baz titrasyonları için analitik saflıkta konsantre HCl.",
     features: ["Analiz sertifikalı", "Yüksek konsantrasyon"],
     packaging: "2.5 L",
-    image: "/images/products/Reaktif şişesi- cam 500 ml.jpeg",
+    image: "/images/lab-kimyasallari.jpg",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "kim-14",
@@ -753,7 +816,8 @@ const existingProducts: Product[] = [
     description: "Tampon hazırlığı ve bazik pH ayarlamaları için yüksek saflıkta NaOH peletleri.",
     features: ["Kolay çözünür form", "Analitik saflık"],
     packaging: "1 kg",
-    image: "/images/products/beher.jpeg",
+    image: "/images/lab-kimyasallari.jpg",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "kim-15",
@@ -764,7 +828,8 @@ const existingProducts: Product[] = [
     description: "Laboratuvar cam malzemelerini kurutma ve temizleme süreçlerinde kullanılan saf aseton.",
     features: ["Hızlı uçucu", "Düşük kalıntı"],
     packaging: "2.5 L",
-    image: "/images/products/Reaktif şişesi- cam 500 ml.jpeg",
+    image: "/images/lab-kimyasallari.jpg",
+    imageNote: "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı.",
   },
 
   // --- 4. LABORATUVAR CİHAZLARI (Markasız) ---
@@ -777,7 +842,8 @@ const existingProducts: Product[] = [
     description: "Tam otoklavlanabilir, ultra hafif ve ergonomik tasarımlı yeni nesil mekanik pipet serisi.",
     features: ["0.1µl - 10ml geniş hacim seçenekleri", "4 haneli net hacim ekranı", "Tamamen otoklavlanabilir"],
     packaging: "1 adet cihaz + kalibrasyon sertifikası",
-    image: "/images/products/serolojik pipet.jpeg",
+    image: "/images/catalog-v3/dlab-family-pipette.jpg",
+    imageNote: "Üretici kataloğundan temsili ürün ailesi görseli; kesin model fotoğrafı değildir.",
     whatIsIt: "Hassas hacimlerde sıvı transferi yapmak için kullanılan manuel ayarlanabilir mikropipet.",
     whyUsed: "Yüksek tekrarlanabilirlik ve uzun ömürlü ergonomik kullanım sağlar.",
   },
@@ -790,7 +856,8 @@ const existingProducts: Product[] = [
     description: "Düşük uç atma kuvveti ve ergonomik yapısıyla öne çıkan otoklavlanabilir pipet.",
     features: ["LTS uyumlu uç opsiyonu", "Hafif ve yorulmayan gövde"],
     packaging: "1 adet cihaz",
-    image: "/images/products/serolojik pipet.jpeg",
+    image: "/images/catalog-v3/dlab-family-pipette.jpg",
+    imageNote: "Üretici kataloğundan temsili ürün ailesi görseli; kesin model fotoğrafı değildir.",
   },
   {
     id: "dev-micropette-plus",
@@ -801,7 +868,8 @@ const existingProducts: Product[] = [
     description: "121°C sıcaklıkta tamamen otoklavlanabilen dayanıklı mekanik pipet serisi.",
     features: ["Sabit ve ayarlanabilir hacim formatları", "Kolay kalibrasyon"],
     packaging: "1 adet cihaz",
-    image: "/images/products/serolojik pipet.jpeg",
+    image: "/images/catalog-v3/dlab-family-pipette.jpg",
+    imageNote: "Üretici kataloğundan temsili ürün ailesi görseli; kesin model fotoğrafı değildir.",
   },
   {
     id: "dev-toppette",
@@ -812,7 +880,8 @@ const existingProducts: Product[] = [
     description: "Günlük laboratuvar rutinleri için ekonomik, hafif ve hassas mekanik pipet.",
     features: ["0.1µL - 20mL aralığı", "ISO 8655 standartlarına uygun"],
     packaging: "1 adet cihaz",
-    image: "/images/products/serolojik pipet.jpeg",
+    image: "/images/catalog-v3/dlab-family-pipette.jpg",
+    imageNote: "Üretici kataloğundan temsili ürün ailesi görseli; kesin model fotoğrafı değildir.",
   },
   {
     id: "dev-mini-top",
@@ -823,7 +892,8 @@ const existingProducts: Product[] = [
     description: "IVD kitleri ve hızlı testler için özel tasarlanmış sabit hacimli mini pipet.",
     features: ["Kompakt 13cm boy", "Tek elle kolay kullanım"],
     packaging: "1 adet cihaz",
-    image: "/images/products/serolojik pipet.jpeg",
+    image: "/images/catalog-v3/dlab-family-pipette.jpg",
+    imageNote: "Üretici kataloğundan temsili ürün ailesi görseli; kesin model fotoğrafı değildir.",
   },
   {
     id: "dev-epette",
@@ -834,7 +904,8 @@ const existingProducts: Product[] = [
     description: "Akıllı dokunmatik ekran, yüksek hassasiyetli motor ve çoklu çalışma modlarına sahip akıllı elektronik pipet.",
     features: ["2.1 inç OLED HD dokunmatik ekran", "Tek tuşla uç atma", "Çoklu çalışma modları"],
     packaging: "1 adet cihaz + şarj standı",
-    image: "/images/products/dlab-epette.jpg",
+    image: "/images/lab-cihazlari.webp",
+    imageNote: "Temsili cihaz kategorisi görseli; model fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "dev-dpette",
@@ -845,7 +916,8 @@ const existingProducts: Product[] = [
     description: "Motorize sürüş mekanizmasıyla çalışan, dijital kontrollü çok fonksiyonlu sıvı aktarım cihazı.",
     features: ["Pipetleme, karıştırma ve dilüsyon modları", "360° döner başlık"],
     packaging: "1 adet cihaz",
-    image: "/images/products/dlab-epette.jpg",
+    image: "/images/lab-cihazlari.webp",
+    imageNote: "Temsili cihaz kategorisi görseli; model fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "dev-levo-plus",
@@ -856,7 +928,8 @@ const existingProducts: Product[] = [
     description: "0.1-100ml cam veya plastik serolojik pipetler ile uyumlu hızlı ve ergonomik doldurucu.",
     features: ["6 kademeli hız ayarı", "LCD pil göstergesi", "Güçlü sessiz motor"],
     packaging: "1 adet cihaz + şarj standı",
-    image: "/images/products/serolojik pipet.jpeg",
+    image: "/images/lab-cihazlari.webp",
+    imageNote: "Temsili cihaz kategorisi görseli; model fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "dev-stepmate",
@@ -867,7 +940,8 @@ const existingProducts: Product[] = [
     description: "Seri ve tekrarlamalı dağıtım işlemleri için pozitif deplasmanlı dispenser.",
     features: ["0.5ml - 50ml arası geniş dağıtım", "Tek dolumla 48 adıma kadar seri atım"],
     packaging: "1 adet cihaz",
-    image: "/images/products/serolojik pipet.jpeg",
+    image: "/images/lab-cihazlari.webp",
+    imageNote: "Temsili cihaz kategorisi görseli; model fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "dev-dispensmate",
@@ -878,7 +952,8 @@ const existingProducts: Product[] = [
     description: "Şişe üzerinden güvenli, asit ve bazlara dayanıklı yüksek hassasiyetli dispenser.",
     features: ["Mükemmel kimyasal direnç", "121°C'de otoklavlanabilir"],
     packaging: "1 adet cihaz + adaptör seti",
-    image: "/images/products/Reaktif şişesi- cam 500 ml.jpeg",
+    image: "/images/lab-cihazlari.webp",
+    imageNote: "Temsili cihaz kategorisi görseli; model fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "dev-dtrite",
@@ -889,7 +964,8 @@ const existingProducts: Product[] = [
     description: "Analitik kimya titrasyon işlemlerinde geleneksel büretin yerini alan motorize akıllı titratör.",
     features: ["Manyetik karıştırıcı entegre opsiyonu", "LCD ekran ve hassas motor"],
     packaging: "1 adet cihaz",
-    image: "/images/products/Reaktif şişesi- cam 500 ml.jpeg",
+    image: "/images/lab-cihazlari.webp",
+    imageNote: "Temsili cihaz kategorisi görseli; model fotoğrafı henüz doğrulanmadı.",
   },
   // Santrifüj Sistemleri
   {
@@ -901,7 +977,8 @@ const existingProducts: Product[] = [
     description: "Hızlı spin-down işlemleri ve mikrofiltrasyon için kompakt masaüstü mini santrifüj.",
     features: ["7000 rpm hız", "Sessiz ve titreşimsiz çalışma"],
     packaging: "1 adet cihaz",
-    image: "/images/products/falkon tüp 15ml- steril olmayan.jpeg",
+    image: "/images/catalog-v3/dlab-family-palm-centrifuge.jpg",
+    imageNote: "Üretici kataloğundan temsili ürün ailesi görseli; kesin model fotoğrafı değildir.",
   },
   {
     id: "dev-d2012",
@@ -912,7 +989,8 @@ const existingProducts: Product[] = [
     description: "15.000 rpm hıza sahip, fırçasız DC motorlu, yüksek performanslı mikro santrifüj.",
     features: ["15.100 xg maksimum RCF", "Otomatik kapak kilidi"],
     packaging: "1 adet cihaz + rotor",
-    image: "/images/products/falkon tüp 15ml- steril olmayan.jpeg",
+    image: "/images/catalog-v3/dlab-family-micro-centrifuge.jpg",
+    imageNote: "Üretici kataloğundan temsili ürün ailesi görseli; kesin model fotoğrafı değildir.",
   },
   {
     id: "dev-d1524r",
@@ -923,7 +1001,8 @@ const existingProducts: Product[] = [
     description: "-20°C ila +40°C sıcaklık aralığına sahip hassas soğutmalı mikro santrifüj.",
     features: ["Hızlı precooling (7 dakikada 4°C)", "3 kat sızdırmaz bioseal rotor"],
     packaging: "1 adet cihaz",
-    image: "/images/products/falkon tüp 15ml- steril olmayan.jpeg",
+    image: "/images/catalog-v3/dlab-family-refrigerated.jpg",
+    imageNote: "Üretici kataloğundan temsili ürün ailesi görseli; kesin model fotoğrafı değildir.",
   },
   {
     id: "dev-d3024",
@@ -934,7 +1013,8 @@ const existingProducts: Product[] = [
     description: "Askeri-endüstriyel sınıf alüminyum alaşımlı bioseal rotorlu yüksek hız santrifüjü.",
     features: ["21.380 xg max RCF", "Çift soğutma hava sirkülasyonu"],
     packaging: "1 adet cihaz",
-    image: "/images/products/falkon tüp 15ml- steril olmayan.jpeg",
+    image: "/images/lab-cihazlari.webp",
+    imageNote: "Temsili cihaz kategorisi görseli; model fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "dev-dg1616",
@@ -945,7 +1025,8 @@ const existingProducts: Product[] = [
     description: "4x400ml kapasiteye kadar çıkabilen dokunmatik ekranlı yüksek performanslı santrifüj.",
     features: ["16.000 rpm maksimum hız", "Akıllı balans ve dengesizlik algılama"],
     packaging: "1 adet cihaz",
-    image: "/images/products/falkon tüp 15ml- steril olmayan.jpeg",
+    image: "/images/lab-cihazlari.webp",
+    imageNote: "Temsili cihaz kategorisi görseli; model fotoğrafı henüz doğrulanmadı.",
   },
   // Termal ve PCR Sistemleri
   {
@@ -957,7 +1038,8 @@ const existingProducts: Product[] = [
     description: "Hassas sıcaklık kontrolü sağlayan değiştirilebilir bloklu laboratuvar ısıtıcısı.",
     features: ["150°C'ye varan ısıtma kapasitesi", "Gerçek zamanlı sıcaklık izleme"],
     packaging: "1 adet cihaz",
-    image: "/images/products/erlen.jpeg",
+    image: "/images/catalog-v3/dlab-family-dry-bath.jpg",
+    imageNote: "Üretici kataloğundan temsili ürün ailesi görseli; kesin model fotoğrafı değildir.",
   },
   {
     id: "dev-thermomix",
@@ -968,7 +1050,8 @@ const existingProducts: Product[] = [
     description: "Isıtma, soğutma ve titrek karıştırma fonksiyonlarını tek cihazda birleştiren sistem.",
     features: ["200-1500 rpm karıştırma hızı", "-5°C ila 110°C sıcaklık aralığı"],
     packaging: "1 adet cihaz",
-    image: "/images/products/erlen.jpeg",
+    image: "/images/lab-cihazlari.webp",
+    imageNote: "Temsili cihaz kategorisi görseli; model fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "dev-tc1000",
@@ -979,7 +1062,8 @@ const existingProducts: Product[] = [
     description: "Gelişmiş Peltier teknolojisi ve dokunmatik ekranlı genetik amplifikasyon cihazı.",
     features: ["96 kuyucuklu blok", "5°C/sn maksimum sıcaklık değişim hızı"],
     packaging: "1 adet cihaz",
-    image: "/images/products/96- PCR Plate- şeffaf.jpeg",
+    image: "/images/catalog-v3/dlab-family-pcr.jpg",
+    imageNote: "Üretici kataloğundan temsili ürün ailesi görseli; kesin model fotoğrafı değildir.",
   },
   // Karıştırma ve Isıtma Cihazları
   {
@@ -991,7 +1075,8 @@ const existingProducts: Product[] = [
     description: "Seramik kaplı alüminyum tabla, 340°C ısıtma ve fırçasız DC motorlu karıştırıcı.",
     features: ["20 Litreye kadar karıştırma", "PT1000 harici prob desteği", "HOT uyarı lambası"],
     packaging: "1 adet cihaz + PT1000 prob",
-    image: "/images/products/beher.jpeg",
+    image: "/images/catalog-v3/dlab-family-magnetic.jpg",
+    imageNote: "Üretici kataloğundan temsili ürün ailesi görseli; kesin model fotoğrafı değildir.",
   },
   {
     id: "dev-multichannel-stirrer",
@@ -1002,7 +1087,8 @@ const existingProducts: Product[] = [
     description: "Paralel deneyler için bağımsız kontrollü 4 ve 6 istasyonlu ısıtıcılı karıştırıcı.",
     features: ["Her kanal için ayrı hız ve sıcaklık kontrolü", "Yer tasarrufu sağlayan tasarım"],
     packaging: "1 adet cihaz",
-    image: "/images/products/beher.jpeg",
+    image: "/images/lab-cihazlari.webp",
+    imageNote: "Temsili cihaz kategorisi görseli; model fotoğrafı henüz doğrulanmadı.",
   },
   {
     id: "dev-overhead",
@@ -1013,7 +1099,8 @@ const existingProducts: Product[] = [
     description: "Orta ve yüksek viskoziteli sıvılar için güçlü torka sahip motorlu üstten karıştırıcı.",
     features: ["50-2200 rpm hız aralığı", "Viskozite değişmelerinde sabit hız koruması"],
     packaging: "1 adet cihaz + karıştırma mili",
-    image: "/images/products/balon joje.jpeg",
+    image: "/images/lab-cihazlari.webp",
+    imageNote: "Temsili cihaz kategorisi görseli; model fotoğrafı henüz doğrulanmadı.",
   },
   // Evaporatör ve Vakum
   {
@@ -1025,7 +1112,8 @@ const existingProducts: Product[] = [
     description: "Hassas vakumlu distilasyon, solvent uzaklaştırma ve konsantrasyon için sistem.",
     features: ["Motorlu otomatik kaldırma", "5L dijital ısıtma banyosu", "Yüksek verimli kondenser"],
     packaging: "1 adet cihaz + cam set",
-    image: "/images/products/balon joje.jpeg",
+    image: "/images/catalog-v3/dlab-family-evaporator.jpg",
+    imageNote: "Üretici kataloğundan temsili ürün ailesi görseli; kesin model fotoğrafı değildir.",
   },
   {
     id: "dev-safevac",
@@ -1036,7 +1124,8 @@ const existingProducts: Product[] = [
     description: "Hücre kültürü supernatantları ve biyolojik sıvı atıklarını güvenle çeken vakum sistemi.",
     features: ["Seviye sensörlü taşma koruması", "Otokotlanabilir atık şişesi"],
     packaging: "1 adet cihaz + şişe seti",
-    image: "/images/products/erlen.jpeg",
+    image: "/images/catalog-v3/dlab-family-aspirator.jpg",
+    imageNote: "Üretici kataloğundan temsili ürün ailesi görseli; kesin model fotoğrafı değildir.",
   },
   // Vortex ve Çalkalayıcılar
   {
@@ -1048,7 +1137,8 @@ const existingProducts: Product[] = [
     description: "Tüpleri otomatik algılayan kızılötesi sensörlü veya dokunmatik modlu güçlü vortex.",
     features: ["0-3000 rpm değişken hız", "Fırçasız sessiz DC motor"],
     packaging: "1 adet cihaz",
-    image: "/images/products/ependorf tüp 1,5 ml.jpeg",
+    image: "/images/catalog-v3/dlab-family-vortex.jpg",
+    imageNote: "Üretici kataloğundan temsili ürün ailesi görseli; kesin model fotoğrafı değildir.",
   }
 ];
 

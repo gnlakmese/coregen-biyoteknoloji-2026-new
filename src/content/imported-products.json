@@ -48,7 +48,9 @@
     "features": [],
     "packaging": "",
     "source": "Shopify CSV",
-    "subCategory": "İzolasyon Yardımcı Reaktifleri"
+    "subCategory": "İzolasyon Yardımcı Reaktifleri",
+    "image": "/images/pcr-kitleri.avif",
+    "imageNote": "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı."
   },
   {
     "id": "shopify-rna-stabilizasyon-cozeltisi-0-a4c34f03",
@@ -697,7 +699,9 @@
     "features": [],
     "packaging": "",
     "source": "Shopify CSV",
-    "subCategory": "Nükleotitler ve PCR Bileşenleri"
+    "subCategory": "Nükleotitler ve PCR Bileşenleri",
+    "image": "/images/pcr-kitleri.avif",
+    "imageNote": "Temsili kategori görseli; ürün fotoğrafı henüz doğrulanmadı."
   },
   {
     "id": "shopify-t4-dna-ligaz-0-a60f2ee9",
@@ -2258,7 +2262,9 @@
     "packaging": "",
     "brand": "DLAB",
     "source": "Shopify CSV",
-    "subCategory": "Laboratuvar cihazları"
+    "subCategory": "Laboratuvar cihazları",
+    "image": "/images/catalog-v3/dlab-hb120-02.jpg",
+    "imageNote": "Üretici kataloğundan ürün ailesi görseli; ince/standart model farklılık gösterebilir."
   },
   {
     "id": "shopify-dlab-hb120-s-kuru-blok-isitici-ek-bloklar-1-b0ca249d",
@@ -2273,7 +2279,9 @@
     "packaging": "",
     "brand": "DLAB",
     "source": "Shopify CSV",
-    "subCategory": "Laboratuvar cihazları"
+    "subCategory": "Laboratuvar cihazları",
+    "image": "/images/catalog-v3/dlab-hb120-05.jpg",
+    "imageNote": "Üretici kataloğundan ürün ailesi görseli; ince/standart model farklılık gösterebilir."
   },
   {
     "id": "shopify-dlab-hb120-s-kuru-blok-isitici-ek-bloklar-2-5c9bcd24",
@@ -2288,7 +2296,9 @@
     "packaging": "",
     "brand": "DLAB",
     "source": "Shopify CSV",
-    "subCategory": "Laboratuvar cihazları"
+    "subCategory": "Laboratuvar cihazları",
+    "image": "/images/catalog-v3/dlab-hb120-15.jpg",
+    "imageNote": "Üretici kataloğundan ürün ailesi görseli; ince/standart model farklılık gösterebilir."
   },
   {
     "id": "shopify-dlab-hb120-s-kuru-blok-isitici-ek-bloklar-3-fc560197",
@@ -2303,7 +2313,9 @@
     "packaging": "",
     "brand": "DLAB",
     "source": "Shopify CSV",
-    "subCategory": "Laboratuvar cihazları"
+    "subCategory": "Laboratuvar cihazları",
+    "image": "/images/catalog-v3/dlab-hb120-2.jpg",
+    "imageNote": "Üretici kataloğundan ürün ailesi görseli; ince/standart model farklılık gösterebilir."
   },
   {
     "id": "shopify-dlab-hb120-s-kuru-blok-isitici-ek-bloklar-4-41a86323",
@@ -2318,7 +2330,9 @@
     "packaging": "",
     "brand": "DLAB",
     "source": "Shopify CSV",
-    "subCategory": "Laboratuvar cihazları"
+    "subCategory": "Laboratuvar cihazları",
+    "image": "/images/catalog-v3/dlab-hb120-blood.jpg",
+    "imageNote": "Üretici kataloğundan ürün ailesi görseli; ince/standart model farklılık gösterebilir."
   },
   {
     "id": "shopify-dlab-hb120-s-kuru-blok-isitici-ek-bloklar-5-98195b47",
@@ -2333,7 +2347,9 @@
     "packaging": "",
     "brand": "DLAB",
     "source": "Shopify CSV",
-    "subCategory": "Laboratuvar cihazları"
+    "subCategory": "Laboratuvar cihazları",
+    "image": "/images/catalog-v3/dlab-hb120-5-15.jpg",
+    "imageNote": "Üretici kataloğundan ürün ailesi görseli; ince/standart model farklılık gösterebilir."
   },
   {
     "id": "shopify-dlab-hb120-s-kuru-blok-isitici-ek-bloklar-6-e55a00b4",
@@ -2348,7 +2364,9 @@
     "packaging": "",
     "brand": "DLAB",
     "source": "Shopify CSV",
-    "subCategory": "Laboratuvar cihazları"
+    "subCategory": "Laboratuvar cihazları",
+    "image": "/images/catalog-v3/dlab-hb120-50.jpg",
+    "imageNote": "Üretici kataloğundan ürün ailesi görseli; ince/standart model farklılık gösterebilir."
   },
   {
     "id": "shopify-dlab-hb120-s-kuru-blok-isitici-ek-bloklar-7-45d57f5c",
@@ -2363,7 +2381,9 @@
     "packaging": "",
     "brand": "DLAB",
     "source": "Shopify CSV",
-    "subCategory": "Laboratuvar cihazları"
+    "subCategory": "Laboratuvar cihazları",
+    "image": "/images/catalog-v3/dlab-hb120-plate.jpg",
+    "imageNote": "Üretici kataloğundan ürün ailesi görseli; ince/standart model farklılık gösterebilir."
   },
   {
     "id": "shopify-dlab-hb120-s-kuru-blok-isitici-ek-bloklar-8-e1376e23",
@@ -2378,7 +2398,9 @@
     "packaging": "",
     "brand": "DLAB",
     "source": "Shopify CSV",
-    "subCategory": "Laboratuvar cihazları"
+    "subCategory": "Laboratuvar cihazları",
+    "image": "/images/catalog-v3/dlab-hb120-combined.jpg",
+    "imageNote": "Üretici kataloğundan ürün ailesi görseli; ince/standart model farklılık gösterebilir."
   },
   {
     "id": "shopify-dlab-hb120-s-kuru-blok-isitici-ek-bloklar-9-7c1a3682",
@@ -2393,7 +2415,9 @@
     "packaging": "",
     "brand": "DLAB",
     "source": "Shopify CSV",
-    "subCategory": "Laboratuvar cihazları"
+    "subCategory": "Laboratuvar cihazları",
+    "image": "/images/catalog-v3/dlab-hb120-02.jpg",
+    "imageNote": "Üretici kataloğundan ürün ailesi görseli; ince/standart model farklılık gösterebilir."
   },
   {
     "id": "shopify-dlab-hb120-s-kuru-blok-isitici-ek-bloklar-10-d7e9c550",
@@ -2408,7 +2432,9 @@
     "packaging": "",
     "brand": "DLAB",
     "source": "Shopify CSV",
-    "subCategory": "Laboratuvar cihazları"
+    "subCategory": "Laboratuvar cihazları",
+    "image": "/images/catalog-v3/dlab-hb120-05.jpg",
+    "imageNote": "Üretici kataloğundan ürün ailesi görseli; ince/standart model farklılık gösterebilir."
   },
   {
     "id": "shopify-dlab-hb120-s-kuru-blok-isitici-ek-bloklar-11-d0092c73",
@@ -2423,7 +2449,9 @@
     "packaging": "",
     "brand": "DLAB",
     "source": "Shopify CSV",
-    "subCategory": "Laboratuvar cihazları"
+    "subCategory": "Laboratuvar cihazları",
+    "image": "/images/catalog-v3/dlab-hb120-15.jpg",
+    "imageNote": "Üretici kataloğundan ürün ailesi görseli; ince/standart model farklılık gösterebilir."
   },
   {
     "id": "shopify-dlab-hb120-s-kuru-blok-isitici-ek-bloklar-12-2162f556",
@@ -2438,7 +2466,9 @@
     "packaging": "",
     "brand": "DLAB",
     "source": "Shopify CSV",
-    "subCategory": "Laboratuvar cihazları"
+    "subCategory": "Laboratuvar cihazları",
+    "image": "/images/catalog-v3/dlab-hb120-2.jpg",
+    "imageNote": "Üretici kataloğundan ürün ailesi görseli; ince/standart model farklılık gösterebilir."
   },
   {
     "id": "shopify-dlab-dwb20-s-su-banyosu-rt-5-80-c-20-l-led-dijital-gostergeli-0-c0f71959",

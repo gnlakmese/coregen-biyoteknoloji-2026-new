@@ -10,22 +10,22 @@ import { getServiceBySlug, getRelatedServices } from "@/content/services";
 
 const imageMap: Record<string, string> = {
   // Moleküler Biyoloji
-  "nukleik-asit-protein-izolasyonu": "nukleik asit-izolasyonu.jpg",
-  "primer-tasarimi": "primer-tasarimi.jpeg",
+  "nukleik-asit-protein-izolasyonu": "nukleik-asit-izolasyonu.jpg",
+  "primer-tasarimi": "primer-probe-ve-oligonukleotid-tasarımı-sentezi.webp",
   "jel-elektroforezi": "gel-elektroforezi.jpg",
   "nukleik-asitlerde-miktar-tayini": "miktar-tayini.jpeg",
   "pcr": "pcr-analizi.jpeg",
-  "rt-pcr": "rtpcr-analizi.jpeg",
+  "rt-pcr": "rt-pcr.jpeg",
   // Dizileme
   "sanger-dizileme": "sanger-dizileme.png",
   "wgs": "wgs-analizi.jpeg",
   "wes": "wes-analizi.jpeg",
   "targeted-sequencing": "targeted-seq-analizi.jpg",
-  "rna-seq": "rna seq.jpeg",
-  "shotgun-metagenomik": "shotgun-metagenomik-analizi.jpg",
-  "16s-rrna": "16s-rrna-amplicon-analizi.gif",
+  "rna-seq": "rna-seq.jpeg",
+  "shotgun-metagenomik": "shotgun-metagenome-analizi.jpg",
+  "16s-rrna": "16s-rrna-amplicon-dizileme-analizi.gif",
   // Protein
-  "western-blot": "western-bloth-analzi.jpeg",
+  "western-blot": "western bloth analzi.jpeg",
   "elisa": "elisa-analizi.jpeg",
   "rekombinant-protein-analizi": "rekombinant-protein-analizi.webp",
   // Biyoenformatik
@@ -38,15 +38,15 @@ const imageMap: Record<string, string> = {
   "biyoinformatik-raporlama": "bilimsel-raporlama.jpeg",
   "genomik-veri-analizi": "genomik-veri-analizi.jpeg",
   // Danışmanlık
-  "proje-danismanlik": "proje-ve-danismanlik.jpeg",
+  "proje-danismanlik": "proje-ve-danismanlik .jpeg",
   "yerinde-hizmet-modulu": "yerinde-hizmet-modulu.jpeg",
   "kurumsal-ve-akademik-egitimler": "kurumsal-akademik-egitimler.jpg",
   "deney-tasarimi": "deney-tasarimi.jpeg",
   "istatistiksel-analiz": "istatistik-analizi.png",
   "bilimsel-raporlama": "bilimsel-raporlama.jpeg",
-  "yayin-danismanligi": "yayin-danismanligi.jpeg",
+  "yayin-danismanligi": "yayın-danismanligi.jpeg",
   // Biyokimya & Patoloji
-  "oksidatif-stres-analizleri": "oksidatif-stress.jpeg",
+  "oksidatif-stres-analizleri": "oksidatif-stres.jpeg",
   "biyokimya-test-analizleri": "biyokimya-testleri.jpeg",
   "spesifik-test-analizleri": "spesifik-test-analizleri.webp",
   "elisa-test-analizleri": "elisa-analizi.jpeg",
@@ -88,7 +88,7 @@ export default function HizmetDetayPage() {
   }
 
   const exactImageName = imageMap[hizmet.slug] || `${hizmet.slug}.jpeg`;
-  const imagePath = `/images/hizmet-görselleri/${exactImageName}`;
+  const imagePath = `/hizmet görselleri/${exactImageName}`;
   const related = getRelatedServices(hizmet) || [];
 
   return (

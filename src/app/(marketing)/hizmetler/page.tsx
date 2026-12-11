@@ -10,82 +10,82 @@ const hizmetKategorileri = [
     kategoriAdi: "MOLEKÜLER BİYOLOJİ",
     ikon: <Dna className="w-6 h-6 text-emerald-600" />,
     hizmetler: [
-      { id: "nukleik-asit-protein-izolasyonu", isim: "Nükleik Asit ve Protein İzolasyonu", aciklama: "Yüksek saflıkta DNA, RNA ve protein eldesi.", image: "/hizmet-gorselleri/Nukleik-asit-izolasyonu.jpeg" },
-      { id: "primer-tasarimi", isim: "Primer ve Oligonükleotid Tasarımı", aciklama: "Spesifik in-silico primer ve prob tasarımı.", image: "/hizmet-gorselleri/primer-probe-ve-oligonuk...zi.webp" },
-      { id: "jel-elektroforezi", isim: "Jel Elektroforezi", aciklama: "Nükleik asit fragment analizi ve yürütme.", image: "/hizmet-gorselleri/gel-elektroforezi.jpeg" },
-      { id: "miktar-tayini", isim: "Miktar Tayini (NanoDrop ve Qubit)", aciklama: "Hassas nükleik asit konsantrasyon ölçümü.", image: "/hizmet-gorselleri/miktari-tayini.jpeg" },
-      { id: "pcr-analizi", isim: "PCR Analizi", aciklama: "Standart PCR gen amplifikasyonu.", image: "/hizmet-gorselleri/pcr-analizi.jpeg" },
-      { id: "rt-pcr", isim: "Gerçek Zamanlı PCR (qPCR)", aciklama: "Kantitatif gen ekspresyon ve patojen analizi.", image: "/hizmet-gorselleri/rt-pcr.jpeg" },
+      { id: "nukleik-asit-protein-izolasyonu", isim: "Nükleik Asit ve Protein İzolasyonu", aciklama: "Yüksek saflıkta DNA, RNA ve protein eldesi.", image: "/hizmet görselleri/nukleik-asit-izolasyonu.jpg" },
+      { id: "primer-tasarimi", isim: "Primer ve Oligonükleotid Tasarımı", aciklama: "Spesifik in-silico primer ve prob tasarımı.", image: "/hizmet görselleri/primer-probe-ve-oligonukleotid-tasarımı-sentezi.webp" },
+      { id: "jel-elektroforezi", isim: "Jel Elektroforezi", aciklama: "Nükleik asit fragment analizi ve yürütme.", image: "/hizmet görselleri/gel-elektroforezi.jpg" },
+      { id: "miktar-tayini", isim: "Miktar Tayini (NanoDrop ve Qubit)", aciklama: "Hassas nükleik asit konsantrasyon ölçümü.", image: "/hizmet görselleri/miktar-tayini.jpeg" },
+      { id: "pcr-analizi", isim: "PCR Analizi", aciklama: "Standart PCR gen amplifikasyonu.", image: "/hizmet görselleri/pcr-analizi.jpeg" },
+      { id: "rt-pcr", isim: "Gerçek Zamanlı PCR (qPCR)", aciklama: "Kantitatif gen ekspresyon ve patojen analizi.", image: "/hizmet görselleri/rt-pcr.jpeg" },
     ]
   },
   {
     kategoriAdi: "DİZİLEME HİZMETLERİ",
     ikon: <Layers className="w-6 h-6 text-blue-600" />,
     hizmetler: [
-      { id: "sanger-dizileme", isim: "Sanger Dizileme", aciklama: "Geleneksel hedefli dizi ve klon doğrulama.", image: "/hizmet-gorselleri/sanger-dizileme.png" },
-      { id: "wgs", isim: "Whole Genome Sequencing (WGS)", aciklama: "Tüm genom dizileme ve varyant tespiti.", image: "/hizmet-gorselleri/wgs-analizi.jpeg" },
-      { id: "wes", isim: "Whole Exome Sequencing (WES)", aciklama: "Tüm ekzom ve klinik varyant analizi.", image: "/hizmet-gorselleri/wes-analizi.jpeg" },
-      { id: "targeted-sequencing", isim: "Targeted Sequencing", aciklama: "Hedef bölge ve panel dizileme.", image: "/hizmet-gorselleri/targeted-seq-analizi.jpeg" },
-      { id: "rna-seq", isim: "Transkriptom Analizi (RNA-Seq)", aciklama: "Kapsamlı gen ifade ve regülasyon analizi.", image: "/hizmet-gorselleri/rna-seq.jpeg" },
-      { id: "shotgun-metagenomics", isim: "Shotgun Metagenomics", aciklama: "Tüm mikrobiyom genetik profilleme.", image: "/hizmet-gorselleri/Shotgun-metagenome-analizi.jpg" },
-      { id: "16s-rrna", isim: "16S rRNA Analizi", aciklama: "Bakteriyel taksonomik sınıflandırma.", image: "/hizmet-gorselleri/16s-rrna-analizi.jpeg" },
+      { id: "sanger-dizileme", isim: "Sanger Dizileme", aciklama: "Geleneksel hedefli dizi ve klon doğrulama.", image: "/hizmet görselleri/sanger-dizileme.png" },
+      { id: "wgs", isim: "Whole Genome Sequencing (WGS)", aciklama: "Tüm genom dizileme ve varyant tespiti.", image: "/hizmet görselleri/wgs-analizi.jpeg" },
+      { id: "wes", isim: "Whole Exome Sequencing (WES)", aciklama: "Tüm ekzom ve klinik varyant analizi.", image: "/hizmet görselleri/wes-analizi.jpeg" },
+      { id: "targeted-sequencing", isim: "Targeted Sequencing", aciklama: "Hedef bölge ve panel dizileme.", image: "/hizmet görselleri/targeted-seq-analizi.jpg" },
+      { id: "rna-seq", isim: "Transkriptom Analizi (RNA-Seq)", aciklama: "Kapsamlı gen ifade ve regülasyon analizi.", image: "/hizmet görselleri/rna-seq.jpeg" },
+      { id: "shotgun-metagenomics", isim: "Shotgun Metagenomics", aciklama: "Tüm mikrobiyom genetik profilleme.", image: "/hizmet görselleri/shotgun-metagenome-analizi.jpg" },
+      { id: "16s-rrna", isim: "16S rRNA Analizi", aciklama: "Bakteriyel taksonomik sınıflandırma.", image: "/hizmet görselleri/16s-rrna-amplicon-dizileme-analizi.gif" },
     ]
   },
   {
     kategoriAdi: "PROTEİN ANALİZLERİ",
     ikon: <Activity className="w-6 h-6 text-rose-600" />,
     hizmetler: [
-      { id: "western-blot", isim: "Western Blot Analizi", aciklama: "Spesifik protein ekspresyonu tespiti.", image: "/hizmet-gorselleri/western bloth analizi.jpeg" },
-      { id: "elisa-test-analizleri", isim: "ELISA Analizi", aciklama: "Kantitatif antijen ve hormon ölçümü.", image: "/hizmet-gorselleri/elisa-analizi.jpeg" },
-      { id: "rekombinant-protein-analizi", isim: "Rekombinant Protein Analizi", aciklama: "Protein saflaştırma ve karakterizasyon.", image: "/hizmet-gorselleri/rekombinant-protein-...lizi.webp" },
+      { id: "western-blot", isim: "Western Blot Analizi", aciklama: "Spesifik protein ekspresyonu tespiti.", image: "/hizmet görselleri/western bloth analzi.jpeg" },
+      { id: "elisa-test-analizleri", isim: "ELISA Analizi", aciklama: "Kantitatif antijen ve hormon ölçümü.", image: "/hizmet görselleri/elisa-analizi.jpeg" },
+      { id: "rekombinant-protein-analizi", isim: "Rekombinant Protein Analizi", aciklama: "Protein saflaştırma ve karakterizasyon.", image: "/hizmet görselleri/rekombinant-protein-analizi.webp" },
     ]
   },
   {
     kategoriAdi: "BİYOİNFORMATİK",
     ikon: <FileBarChart2 className="w-6 h-6 text-purple-600" />,
     hizmetler: [
-      { id: "ngs-veri-analizi", isim: "NGS Veri Analizi", aciklama: "Ham dizileme (FASTQ) verilerinin işlenmesi.", image: "/hizmet-gorselleri/ngs-veri-analizi.jpeg" },
-      { id: "rna-seq-analizi", isim: "RNA-Seq Analizi", aciklama: "Diferansiyel ifade ve regülasyon analizi.", image: "/hizmet-gorselleri/rna-seq-veri-analizi.jpeg" },
-      { id: "diferansiyel-ekspresyon", isim: "Diferansiyel Gen Ekspresyonu", aciklama: "Gruplar arası gen ifade karşılaştırması.", image: "/hizmet-gorselleri/differansiyel-gen-analizi.jpeg" },
-      { id: "varyant-analizi", isim: "Varyant Analizi", aciklama: "Klinik ve somatik mutasyon (SNP/Indel) keşfi.", image: "/hizmet-gorselleri/varyant-analizi.jpeg" },
-      { id: "filogenetik-analiz", isim: "Filogenetik Analiz", aciklama: "Evrimsel ilişki ve soy ağacı oluşturma.", image: "/hizmet-gorselleri/Filogenetik-analiz.jpg" },
-      { id: "metagenomik-veri-analizi", isim: "Metagenomik Veri Analizi", aciklama: "Mikrobiyom çeşitlilik (Alpha/Beta) analizi.", image: "/hizmet-gorselleri/16s-rrna-veri-analizi.jpeg" },
+      { id: "ngs-veri-analizi", isim: "NGS Veri Analizi", aciklama: "Ham dizileme (FASTQ) verilerinin işlenmesi.", image: "/hizmet görselleri/ngs-veri-analizi.jpeg" },
+      { id: "rna-seq-analizi", isim: "RNA-Seq Analizi", aciklama: "Diferansiyel ifade ve regülasyon analizi.", image: "/hizmet görselleri/rna-seq-veri-analizi.jpeg" },
+      { id: "diferansiyel-ekspresyon", isim: "Diferansiyel Gen Ekspresyonu", aciklama: "Gruplar arası gen ifade karşılaştırması.", image: "/hizmet görselleri/differansiyel-gen-analizi.jpeg" },
+      { id: "varyant-analizi", isim: "Varyant Analizi", aciklama: "Klinik ve somatik mutasyon (SNP/Indel) keşfi.", image: "/hizmet görselleri/varyant-analizi.jpeg" },
+      { id: "filogenetik-analiz", isim: "Filogenetik Analiz", aciklama: "Evrimsel ilişki ve soy ağacı oluşturma.", image: "/hizmet görselleri/filogenetik-analiz.jpg" },
+      { id: "metagenomik-veri-analizi", isim: "Metagenomik Veri Analizi", aciklama: "Mikrobiyom çeşitlilik (Alpha/Beta) analizi.", image: "/hizmet görselleri/16s-rrna-veri-analizi.jpeg" },
     ]
   },
   {
     kategoriAdi: "BİYOKİMYA",
     ikon: <TestTube2 className="w-6 h-6 text-orange-500" />,
     hizmetler: [
-      { id: "oksidatif-stres-analizleri", isim: "Oksidatif Stres Analizleri", aciklama: "TOS/TAS ve redoks profili tayini.", image: "/hizmet-gorselleri/oksidatif-stres.jpeg" },
-      { id: "biyokimya-test-analizleri", isim: "Biyokimya Test Analizleri", aciklama: "Karaciğer, böbrek ve temel metabolik enzim testleri.", image: "/hizmet-gorselleri/biyokimya-testleri.jpeg" },
-      { id: "spesifik-test-analizleri", isim: "Spesifik Test Analizleri", aciklama: "ICP-MS ve LC-MS/MS ile vitamin ve metal ölçümü.", image: "/hizmet-gorselleri/spesifik-test-analizleri.webp" },
+      { id: "oksidatif-stres-analizleri", isim: "Oksidatif Stres Analizleri", aciklama: "TOS/TAS ve redoks profili tayini.", image: "/hizmet görselleri/oksidatif-stres.jpeg" },
+      { id: "biyokimya-test-analizleri", isim: "Biyokimya Test Analizleri", aciklama: "Karaciğer, böbrek ve temel metabolik enzim testleri.", image: "/hizmet görselleri/biyokimya-testleri.jpeg" },
+      { id: "spesifik-test-analizleri", isim: "Spesifik Test Analizleri", aciklama: "ICP-MS ve LC-MS/MS ile vitamin ve metal ölçümü.", image: "/hizmet görselleri/spesifik-test-analizleri.webp" },
     ]
   },
   {
     kategoriAdi: "PATOLOJİ",
     ikon: <Microscope className="w-6 h-6 text-pink-600" />,
     hizmetler: [
-      { id: "immunohistokimya", isim: "İmmünohistokimya (IHC)", aciklama: "Doku kesitlerinde spesifik antijen boyama ve görüntüleme.", image: "/hizmet-gorselleri/immunohistokimya-test.jpeg" },
+      { id: "immunohistokimya", isim: "İmmünohistokimya (IHC)", aciklama: "Doku kesitlerinde spesifik antijen boyama ve görüntüleme.", image: "/hizmet görselleri/immunohistokimya-test.jpeg" },
     ]
   },
   {
     kategoriAdi: "HÜCRE KÜLTÜRÜ",
     ikon: <Activity className="w-6 h-6 text-cyan-600" />,
     hizmetler: [
-      { id: "hucre-kulturu-analizleri", isim: "Hücre Kültürü Analizleri", aciklama: "Hücre canlılık, toksisite ve in vitro migrasyon testleri.", image: "/hizmet-gorselleri/hucre-kulturu-analizi.jpeg" },
+      { id: "hucre-kulturu-analizleri", isim: "Hücre Kültürü Analizleri", aciklama: "Hücre canlılık, toksisite ve in vitro migrasyon testleri.", image: "/hizmet görselleri/hucre-kulturu-analizi.jpg" },
     ]
   },
   {
     kategoriAdi: "DANIŞMANLIK & BİLİMSEL DESTEK",
     ikon: <BookOpen className="w-6 h-6 text-indigo-600" />,
     hizmetler: [
-      { id: "proje-danismanligi", isim: "Proje Danışmanlığı", aciklama: "BAP, TÜBİTAK, TÜSEB proje teknik desteği.", image: "/hizmet-gorselleri/proje-ve-danismanlik .jpeg" },
-      { id: "yerinde-hizmodulü", isim: "Yerinde Hizmet Modülü", aciklama: "Kendi laboratuvarınızda uygulamalı destek.", image: "/hizmet-gorselleri/yerinde-hizmet-modulu.jpeg" },
-      { id: "kurumsal-egitimler", isim: "Kurumsal ve Akademik Eğitimler", aciklama: "Klinik ve temel bilim araştırmacılarına eğitim.", image: "/hizmet-gorselleri/Kurumsal-akademi...imler.jpeg" },
-      { id: "deney-tasarimi", isim: "Deney Tasarımı", aciklama: "Optimum laboratuvar iş akışının belirlenmesi.", image: "/hizmet-gorselleri/Deney-tasarimi.jpeg" },
-      { id: "istatistiksel-analiz", isim: "İstatistiksel Analiz", aciklama: "Biyolojik verilerin analizi ve grafiklendirilmesi.", image: "/hizmet-gorselleri/istatistik-analizi.png" },
-      { id: "bilimsel-raporlama", isim: "Bilimsel Raporlama", aciklama: "Çalışma sonuçlarının makale formatında sunumu.", image: "/hizmet-gorselleri/bilimsel-raporlama.jpeg" },
-      { id: "yayin-danismanligi", isim: "Yayın Danışmanlığı", aciklama: "Akademik yayın hazırlık ve revizyon desteği.", image: "/hizmet-gorselleri/yayin-danismanligi.jpeg" },
+      { id: "proje-danismanligi", isim: "Proje Danışmanlığı", aciklama: "BAP, TÜBİTAK, TÜSEB proje teknik desteği.", image: "/hizmet görselleri/proje-ve-danismanlik .jpeg" },
+      { id: "yerinde-hizmodulü", isim: "Yerinde Hizmet Modülü", aciklama: "Kendi laboratuvarınızda uygulamalı destek.", image: "/hizmet görselleri/yerinde-hizmet-modulu.jpeg" },
+      { id: "kurumsal-egitimler", isim: "Kurumsal ve Akademik Eğitimler", aciklama: "Klinik ve temel bilim araştırmacılarına eğitim.", image: "/hizmet görselleri/kurumsal-akademik-egitimler.jpg" },
+      { id: "deney-tasarimi", isim: "Deney Tasarımı", aciklama: "Optimum laboratuvar iş akışının belirlenmesi.", image: "/hizmet görselleri/deney-tasarimi.jpeg" },
+      { id: "istatistiksel-analiz", isim: "İstatistiksel Analiz", aciklama: "Biyolojik verilerin analizi ve grafiklendirilmesi.", image: "/hizmet görselleri/istatistik-analizi.png" },
+      { id: "bilimsel-raporlama", isim: "Bilimsel Raporlama", aciklama: "Çalışma sonuçlarının makale formatında sunumu.", image: "/hizmet görselleri/bilimsel-raporlama.jpeg" },
+      { id: "yayin-danismanligi", isim: "Yayın Danışmanlığı", aciklama: "Akademik yayın hazırlık ve revizyon desteği.", image: "/hizmet görselleri/yayın-danismanligi.jpeg" },
     ]
   },
 ];

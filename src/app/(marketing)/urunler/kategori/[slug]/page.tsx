@@ -105,38 +105,38 @@ export default function CategoryDetailPage() {
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {visibleProducts.map((product) => {
                 const qty = quantities[product.id] || 1;
                 const cartQuantity = items.find(item => item.id === product.id)?.quantity || 0;
                 const justAdded = !!addedProducts[product.id] && cartQuantity > 0;
                 const atLimit = cartQuantity >= 999999;
                 const whatsappUrl = `https://wa.me/905522207270?text=${encodeURIComponent(
-                  `Merhaba, ${product.name}${product.catalogCode ? ` (Katalog: ${product.catalogCode})` : ""} ürünü için ${qty} ${product.packaging ? `satış birimi (${product.packaging})` : "adet"} fiyat ve teslimat teklifi almak istiyorum.`
+                  `*YENİ ÜRÜN TEKLİF TALEBİ*\n\n*Ürün:* ${product.name}\n*Marka:* ${product.brand || "Belirtilmedi"}\n*Katalog No:* ${product.catalogCode || "Belirtilmedi"}\n*Miktar:* ${qty} ${product.packaging ? `satış birimi (${product.packaging})` : "adet"}\n\nFiyat ve teslimat süresi hakkında bilgi rica ederim.`
                 )}`;
 
                 return (
                   <div
                     key={product.id}
-                    className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:shadow-md"
+                    className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:shadow-md"
                   >
                     <div>
                       {/* Ürün Görseli */}
-                      <div className="relative mb-4 h-52 w-full overflow-hidden rounded-xl bg-slate-100 border border-slate-100">
+                      <div className="relative mb-4 h-44 w-full overflow-hidden rounded-xl bg-slate-100 border border-slate-100">
                         {product.image ? <Image
                           src={product.image}
                           alt={product.name}
                           fill
-                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-contain bg-white"
+                          sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                          className="z-10 object-contain bg-white"
                           unoptimized={product.image.startsWith("https://")}
                           onError={e => { e.currentTarget.style.visibility = "hidden"; }}
                         /> : null}
-                        {!product.image && <span className="absolute inset-0 flex items-center justify-center text-xs text-slate-500">Görsel henüz eklenmedi</span>}
+                        <span className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center text-xs text-slate-500">Görsel henüz eklenmedi</span>
                       </div>
 
                       {(product.brand || product.catalogCode) && <p className="mb-1 text-xs font-semibold text-[#db2775]">{[product.brand,product.catalogCode].filter(Boolean).join(" · ")}</p>}
-                      <h3 className="font-display text-lg font-bold text-slate-900">
+                      <h3 className="font-display text-base font-bold text-slate-900">
                         {product.name}
                       </h3>
                       <p className="mt-2 text-sm text-slate-600 line-clamp-2">
@@ -144,7 +144,7 @@ export default function CategoryDetailPage() {
                       </p>
 
                       {product.packaging && <p className="mt-2 text-xs text-slate-500">Ambalaj: {product.packaging}</p>}
-                      {product.source && product.source !== "Shopify CSV" && <p className="mt-1 text-xs text-slate-500">Katalog görseli ürün ailesini temsil edebilir.</p>}
+                      {(product.imageNote || (product.source && product.source !== "Shopify CSV")) && <p className="mt-1 text-xs text-slate-500">{product.imageNote || "Katalog görseli ürün ailesini temsil edebilir."}</p>}
                       {/* Nedir / Neden Kullanılır */}
                       {(product.whatIsIt || product.whyUsed) && (
                         <div className="mt-4 rounded-xl bg-slate-50 p-3 text-xs text-slate-600 space-y-1.5 border border-slate-100">
@@ -193,7 +193,7 @@ export default function CategoryDetailPage() {
                       </div>
 
                       {/* Butonlar: Teklif Sepetine Ekle + WhatsApp */}
-                      <div className="flex flex-wrap items-center gap-3">
+                      <div className="grid gap-2">
                         <button
                           type="button"
                           disabled={atLimit}

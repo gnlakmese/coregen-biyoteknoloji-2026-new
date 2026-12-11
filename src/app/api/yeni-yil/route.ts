@@ -7,7 +7,7 @@ export const runtime='nodejs'; export const dynamic='force-dynamic';
 const uuid=z.string().uuid();
 const input=z.object({ornament:z.number().int().min(0).max(23),anonymous:z.boolean(),name:z.string().trim().max(100),country:z.string().trim().regex(/^(?:[A-Z]{2})?$/),wish:z.string().trim().min(1).max(500),email:z.string().trim().max(254),publicOk:z.boolean(),videoOk:z.boolean(),emailOk:z.boolean(),locale:z.enum(['tr','en']),source:z.enum(sources),website:z.string().max(0).optional()}).refine(v=>v.anonymous||v.name.length>0).refine(v=>!v.emailOk||z.string().email().safeParse(v.email).success);
 export async function GET(request:Request){
- if(!configured()) return json({error:'unavailable'},503);
+ if(!configured()){console.warn('[wish-tree] GET configuration missing', {databaseConfigured:!!process.env.DATABASE_URL,secretConfigured:(process.env.WISH_TREE_SECRET?.length??0)>=32}); return json({error:'unavailable'},503);}
  try{const s=await settings();const isOpen=opened(s);const u=new URL(request.url);const lightweight=u.searchParams.get('summary')==='1'; const requested=uuid.safeParse(u.searchParams.get('id'));const offset=Math.min(100000,Math.max(0,parseInt(u.searchParams.get('offset')||'0',10)||0));
  const [counter]=await prisma.$queryRaw<{total:bigint}[]>`SELECT total FROM coregen_campaign.counter WHERE id=2027`;
  let ornaments:WishOrnament[]=[];let wishes:WishPublic[]=[];let featured:WishOrnament|null=null;
@@ -16,7 +16,7 @@ export async function GET(request:Request){
  if(isOpen) wishes=await prisma.$queryRaw<WishPublic[]>`SELECT id,ornament,name,wish FROM coregen_campaign.wishes WHERE public_ok AND approved ORDER BY created_at DESC,id LIMIT 25 OFFSET ${offset}`;
  }
  return json({enabled:s.active,active:s.active&&started(s)&&!isOpen,popup:s.popup,banner:s.banner,menu:s.menu,opensAt:s.opens_at.toISOString(),startsAt:s.starts_at.toISOString(),serverNow:Date.now(),opened:isOpen,total:Number(counter?.total||0),ornaments,wishes:wishes.slice(0,24),more:wishes.length>24,nextOffset:offset+24,featured});
- }catch{return json({error:'unavailable'},503);}
+ }catch(e){const code=typeof e==='object'&&e!==null&&'code' in e?String(e.code):'';console.warn('[wish-tree] GET database/settings unavailable', {code:/^P[0-9]{4}$/.test(code)?code:'unknown',missingSettings:e instanceof Error&&e.message==='missing settings'});return json({error:'unavailable'},503);}
 }
 export async function POST(request:Request){
  if(!sameOrigin(request))return json({error:'forbidden'},403);if(!configured())return json({error:'unavailable'},503);

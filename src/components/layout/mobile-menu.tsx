@@ -40,7 +40,7 @@ export function MobileMenu({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={transitionBase}
-          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-background 2xl:hidden"
+          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-background xl:hidden"
         >
           <div className="container flex h-16 items-center justify-between border-b border-border">
             <span className="font-display text-lg font-semibold">Menü</span>

@@ -1,5 +1,5 @@
 export const WISH_OPEN = '2026-12-27T17:00:00Z';
-export const WISH_START = '2026-12-11T21:00:00Z';
+export const WISH_START = '2026-12-11T14:00:00Z';
 export const WISH_URL = 'https://coregenbiyoteknoloji.com/yeni-yil';
 export const WISH_STORAGE = 'coregen-wish-2027';
 export const ornaments = [

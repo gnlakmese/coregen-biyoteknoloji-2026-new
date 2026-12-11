@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 const brands = [
+  { name: "Vision Biotechnology", logo: "/markalar/vision-biotech.jpeg" },
   { name: "Allsheng", logo: "/markalar/allsheng.jpeg" },
   { name: "Antibodies", logo: "/markalar/antibodies-com.avif" },
   { name: "ATCC", logo: "/markalar/atcc.jpeg" },

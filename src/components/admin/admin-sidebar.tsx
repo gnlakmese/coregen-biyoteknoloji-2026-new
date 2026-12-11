@@ -29,6 +29,7 @@ export function AdminSidebar() {
   }, []);
 
   const menuItems = [
+    { name: "Yeni Yıl Kampanyası", href: "/admin/yeni-yil", icon: FileText },
     { name: "Profilim", href: "/admin", icon: User },
     { name: "Ürünler ve Cihazlar", href: "/admin/urunler", icon: Package },
     { name: "Hizmetler", href: "/admin/hizmetler", icon: FlaskConical },

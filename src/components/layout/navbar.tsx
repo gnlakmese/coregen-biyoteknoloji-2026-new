@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { WishNavLink } from "@/components/campaign/wish-tree";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, Search, Dna, PlusCircle, User, MessageCircle, ShoppingCart } from "lucide-react";
@@ -122,14 +123,14 @@ export function Navbar() {
             <span className={`font-extrabold text-lg tracking-[0.15em] mr-2 ${isHome && !scrolled ? "text-white" : "text-gray-900"}`} style={{ textShadow: "none" }}>
               COREGEN
             </span>
-            <span className={`font-light text-[10px] tracking-[0.2em] hidden sm:inline-block ${isHome && !scrolled ? "text-white/80" : "text-gray-600"}`} style={{ textShadow: "none" }}>
+            <span className={`font-light text-[10px] tracking-[0.2em] hidden min-[1700px]:inline-block ${isHome && !scrolled ? "text-white/80" : "text-gray-600"}`} style={{ textShadow: "none" }}>
               BİYOTEKNOLOJİ
             </span>
           </span>
         </Link>
 
         {/* Masaüstü Navigasyon */}
-        <nav aria-label="Ana menü" className="hidden lg:flex lg:items-center lg:gap-2">
+        <nav aria-label="Ana menü" className="hidden 2xl:flex 2xl:items-center 2xl:gap-1">
           {primaryNav.map((menu) => {
             const hasGroups = !!menu.groups?.length || menu.label === "Hizmetler";
             const isOpen = openMenu === menu.label;
@@ -149,7 +150,7 @@ export function Navbar() {
                   href={menu.href}
                   aria-expanded={hasGroups ? isOpen : undefined}
                   onFocus={() => hasGroups && setOpenMenu(menu.label)}
-                  className={`flex items-center gap-1.5 rounded-md px-3.5 py-2 text-base font-bold transition-all ${
+                  className={`flex items-center gap-1.5 rounded-md px-1.5 py-2 text-sm font-bold transition-all ${
                     isHome && !scrolled 
                       ? "text-white hover:bg-white/10" 
                       : "text-gray-800 hover:bg-gray-100"
@@ -245,13 +246,14 @@ export function Navbar() {
               </div>
             );
           })}
+          <WishNavLink />
         </nav>
 
         {/* Sağ Alan / Butonlar */}
         <div className="flex items-center gap-2">
           {/* Hizmet Oluştur Butonu - Sadece Admin veya Personel Görür */}
           {(userRole === "admin" || userRole === "personel") && (
-            <Button variant="ghost" size="sm" asChild className={`hidden xl:flex items-center gap-1.5 ${isHome && !scrolled ? "text-white hover:bg-white/10" : "text-gray-700 hover:bg-gray-100"}`}>
+            <Button variant="ghost" size="sm" asChild className={`hidden 2xl:flex items-center gap-1.5 ${isHome && !scrolled ? "text-white hover:bg-white/10" : "text-gray-700 hover:bg-gray-100"}`}>
               <Link href="/admin/hizmet-olustur">
                 <PlusCircle className="h-4 w-4 text-pink-500" />
                 <span>Hizmet Oluştur</span>
@@ -271,7 +273,7 @@ export function Navbar() {
               variant="outline"
               size="sm"
               asChild
-              className={`hidden md:inline-flex items-center gap-2 font-bold text-xs px-4 py-5 rounded-xl transition-all ${
+              className={`hidden md:inline-flex items-center gap-1 font-bold text-xs px-2 py-3 rounded-xl transition-all ${
                 isHome && !scrolled
                   ? "bg-white/10 border-white/20 text-white hover:bg-white/20"
                   : "bg-pink-50 border-pink-200 text-pink-700 hover:bg-pink-100"
@@ -331,7 +333,7 @@ export function Navbar() {
             href="https://wa.me/905522207270?text=Merhaba,%20web%20sitenizden%20hizmetleriniz%20hakkında%20bilgi%20ve%20teklif%20almak%20istiyorum."
             target="_blank"
             rel="noopener noreferrer"
-            className={`ml-1 hidden lg:inline-flex items-center gap-2 font-bold text-base px-6 py-3 rounded-xl transition-all hover:scale-105 shadow-lg ${
+            className={`ml-1 hidden 2xl:inline-flex items-center gap-1 font-bold text-xs px-3 py-2 rounded-xl transition-all hover:scale-105 shadow-lg ${
               isHome && !scrolled 
                 ? "bg-white text-slate-900 hover:bg-slate-100" 
                 : "bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-600/30"
@@ -345,7 +347,7 @@ export function Navbar() {
           <Button
             variant="ghost"
             size="icon"
-            className={`lg:hidden ${isHome && !scrolled ? "hover:bg-white/10 text-white" : "hover:bg-gray-100 text-gray-700"}`}
+            className={`2xl:hidden ${isHome && !scrolled ? "hover:bg-white/10 text-white" : "hover:bg-gray-100 text-gray-700"}`}
             style={{ boxShadow: "none" }}
             aria-label="Menüyü aç"
             aria-expanded={mobileOpen}

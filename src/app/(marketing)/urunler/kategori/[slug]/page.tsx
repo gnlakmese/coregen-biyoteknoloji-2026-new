@@ -15,13 +15,15 @@ export default function CategoryDetailPage() {
   const rawProducts = useMemo(() => getProductsByCategory(params.slug), [params.slug]);
   const [query, setQuery] = useState("");
   const [brand, setBrand] = useState("");
+  const [subCategory, setSubCategory] = useState("");
+  const subCategories = useMemo(() => Array.from(new Set(rawProducts.flatMap(p => p.subCategory ? [p.subCategory] : []))).sort((a,b)=>a.localeCompare(b,"tr")), [rawProducts]);
   const [page, setPage] = useState(1);
   const pageSize = 24;
   const brands = useMemo(() => Array.from(new Set(rawProducts.flatMap(p => p.brand ? [p.brand] : []))).sort(), [rawProducts]);
   const filtered = useMemo(() => {
     const q = query.trim().toLocaleLowerCase("tr-TR");
-    return rawProducts.filter(p => (!brand || p.brand === brand) && (!q || [p.name,p.brand,p.catalogCode,p.subCategory,p.description].filter(Boolean).join(" ").toLocaleLowerCase("tr-TR").includes(q)));
-  }, [rawProducts, query, brand]);
+    return rawProducts.filter(p => (!brand || p.brand === brand) && (!subCategory || p.subCategory === subCategory) && (!q || [p.name,p.brand,p.catalogCode,p.subCategory,p.description].filter(Boolean).join(" ").toLocaleLowerCase("tr-TR").includes(q)));
+  }, [rawProducts, query, brand, subCategory]);
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page, pageCount);
   const visibleProducts = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
@@ -34,7 +36,7 @@ export default function CategoryDetailPage() {
 
   useEffect(() => {
     setAddedProducts({});
-    setQuery(""); setBrand(""); setPage(1);
+    setQuery(""); setBrand(""); setSubCategory(""); setPage(1);
     return () => {
       Object.values(addedTimers.current).forEach(clearTimeout);
       addedTimers.current = {};
@@ -92,6 +94,7 @@ export default function CategoryDetailPage() {
             {brands.length > 0 && <label className="text-sm font-medium text-slate-700">Marka
               <select value={brand} onChange={e => {setBrand(e.target.value);setPage(1);}} className="mt-1 block rounded-lg border border-slate-300 px-3 py-2"><option value="">Tüm markalar</option>{brands.map(b => <option key={b} value={b}>{b}</option>)}</select>
             </label>}
+            <label className="text-sm font-medium text-slate-700">Alt kategori<select value={subCategory} onChange={e=>{setSubCategory(e.target.value);setPage(1);}} className="mt-1 block max-w-full rounded-lg border border-slate-300 px-3 py-2"><option value="">Tümü</option>{subCategories.map(c=><option key={c} value={c}>{c}</option>)}</select></label>
             <p role="status" className="py-2 text-sm text-slate-600">{filtered.length} ürün seçeneği</p>
           </div>
           {filtered.length === 0 ? (
@@ -137,7 +140,7 @@ export default function CategoryDetailPage() {
 
                       {(product.brand || product.catalogCode) && <p className="mb-1 text-xs font-semibold text-[#db2775]">{[product.brand,product.catalogCode].filter(Boolean).join(" · ")}</p>}
                       <h3 className="font-display text-base font-bold text-slate-900">
-                        {product.name}
+                        <Link className="hover:text-[#db2775]" href={`/urunler/detay/${encodeURIComponent(product.slug)}`}>{product.name}</Link>
                       </h3>
                       <p className="mt-2 text-sm text-slate-600 line-clamp-2">
                         {product.description}

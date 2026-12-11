@@ -1,3 +1,4 @@
+import visionKits from "./vision-kits.json";
 import importedProducts from "./imported-products.json";
 
 export type Product = {
@@ -1209,7 +1210,7 @@ const visionProducts: Product[] = [
   }
 ];
 
-export const products: Product[] = [...visionProducts, ...existingProducts, ...importedProducts];
+export const products: Product[] = [...visionProducts, ...visionKits, ...existingProducts, ...importedProducts];
 
 export function getProductsByCategory(categorySlug: string): Product[] {
   return products.filter((p) => p.categorySlug === categorySlug);

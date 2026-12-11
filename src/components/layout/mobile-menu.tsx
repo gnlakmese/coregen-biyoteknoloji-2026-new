@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { WishNavLink } from "@/components/campaign/wish-tree";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, X } from "lucide-react";
 
@@ -39,7 +40,7 @@ export function MobileMenu({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={transitionBase}
-          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-background lg:hidden"
+          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-background 2xl:hidden"
         >
           <div className="container flex h-16 items-center justify-between border-b border-border">
             <span className="font-display text-lg font-semibold">Menü</span>
@@ -56,6 +57,7 @@ export function MobileMenu({
 
           <nav aria-label="Mobil ana menü" className="container flex-1 py-4">
             <ul className="divide-y divide-border">
+              <li className="py-3"><WishNavLink /></li>
               {primaryNav.map((menu) => {
                 const hasGroups = !!menu.groups?.length;
                 const isExpanded = expanded === menu.label;

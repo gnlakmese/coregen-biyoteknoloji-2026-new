@@ -1142,7 +1142,74 @@ const existingProducts: Product[] = [
   }
 ];
 
-export const products: Product[] = [...existingProducts, ...importedProducts];
+// Vision Biotechnology — cihaz bilgileri REAL TIME PCR SYSTEMS.pdf, s. 2–3.
+// Kit grubu, marka bazlı genel teklif talebidir; doğrulanmış bir kit SKU'su değildir.
+const visionProducts: Product[] = [
+  {
+    id: "vision-vsnq19-23",
+    slug: "vision-q19-23-real-time-pcr",
+    categorySlug: "laboratuvar-cihazlari",
+    categoryName: "Laboratuvar Cihazları",
+    brand: "Vision Biotechnology",
+    catalogCode: "VSNQ19-23",
+    subCategory: "Real-Time PCR Cihazları",
+    name: "VISION Q19-23 Real-Time PCR Cihazı",
+    description: "Kalitatif ve kantitatif nükleik asit analizleri için kompakt, floresans temelli gerçek zamanlı PCR sistemi. Optik konfigürasyon ve numune kapasitesi ihtiyaca göre seçilebilir.",
+    features: [
+      "8 veya 16 numune kapasitesi",
+      "Konfigürasyona göre 1, 2 veya 4 floresans kanalı",
+      "Maksimum sıcaklık değişim hızı: 6,5 °C/sn",
+      "Termoelektrik Peltier modülü",
+      "Tek kanal: FAM; çift kanal: FAM / VIC",
+      "Dört kanal: FAM / VIC / ROX / Cy5",
+      "Windows 10 uyumluluğu",
+      "Katalogda belirtilen termal çevrim ömrü: 1 milyondan fazla"
+    ],
+    packaging: "1 cihaz; konfigürasyon teklif sırasında seçilir",
+    image: "/images/catalog-vision/vision-q19-23.jpg",
+    imageNote: "Üretici kataloğu, sayfa 2.",
+    source: "Vision Biotechnology — Real-Time PCR Systems, sayfa 2"
+  },
+  {
+    id: "vision-vsnq14-53",
+    slug: "vision-q14-53-real-time-pcr",
+    categorySlug: "laboratuvar-cihazlari",
+    categoryName: "Laboratuvar Cihazları",
+    brand: "Vision Biotechnology",
+    catalogCode: "VSNQ14-53",
+    subCategory: "Real-Time PCR Cihazları",
+    name: "VISION Q14-53 Real-Time PCR Cihazı",
+    description: "Moleküler laboratuvar iş akışları için bağımsız çalışabilen iki modüle sahip kompakt masaüstü gerçek zamanlı PCR analizörü.",
+    features: [
+      "32 reaksiyon kuyucuğu",
+      "4 floresans kanalı",
+      "2 bağımsız çalışabilen modül",
+      "Hızlı termal çevrim",
+      "Kalitatif ve kantitatif analiz",
+      "Kompakt masaüstü tasarım"
+    ],
+    packaging: "1 cihaz",
+    image: "/images/catalog-vision/vision-q14-53.jpg",
+    imageNote: "Üretici kataloğu, sayfa 3.",
+    source: "Vision Biotechnology — Real-Time PCR Systems, sayfa 3"
+  },
+  {
+    id: "vision-pcr-kit-inquiry",
+    slug: "vision-biotechnology-pcr-kitleri-teklif",
+    categorySlug: "pcr-kitleri",
+    categoryName: "PCR Kitleri",
+    brand: "Vision Biotechnology",
+    subCategory: "PCR ve qPCR Kitleri",
+    name: "Vision Biotechnology PCR Kitleri – Genel Teklif Talebi",
+    description: "Vision Biotechnology PCR kitleri için hedef, numune türü ve ihtiyaç duyulan reaksiyon sayısını belirterek teklif isteyebilirsiniz. Bu kayıt belirli bir kit modeli değildir.",
+    features: ["Hedef ve kit seçimi teklif sırasında belirlenir", "Katalog numarası ve ambalaj bilgisi teklif sırasında doğrulanır"],
+    packaging: "",
+    image: "/images/pcr-kitleri.avif",
+    imageNote: "Temsili kategori görseli; belirli bir Vision kitinin ürün fotoğrafı değildir."
+  }
+];
+
+export const products: Product[] = [...visionProducts, ...existingProducts, ...importedProducts];
 
 export function getProductsByCategory(categorySlug: string): Product[] {
   return products.filter((p) => p.categorySlug === categorySlug);

@@ -166,6 +166,14 @@ export default function CategoryDetailPage() {
                               <span className="line-clamp-1">{feat}</span>
                             </div>
                           ))}
+                          {product.features.length > 3 && (
+                            <details className="pt-1 text-xs text-slate-700">
+                              <summary className="cursor-pointer font-medium text-[#db2775]">Diğer teknik özellikler</summary>
+                              <ul className="mt-2 space-y-1 pl-4 list-disc">
+                                {product.features.slice(3).map((feat, idx) => <li key={idx}>{feat}</li>)}
+                              </ul>
+                            </details>
+                          )}
                         </div>
                       )}
                     </div>

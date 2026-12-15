@@ -51,7 +51,7 @@ export default function CatalogPage() {
 
       {/* Kategori Grid Alanı */}
       <section className="py-12 lg:py-16 bg-slate-50/40">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 grid gap-8 sm:grid-cols-2">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {productCategories.map((category) => (
             <CategoryCard
               key={category.slug}

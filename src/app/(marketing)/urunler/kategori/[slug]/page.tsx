@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { notFound, redirect, useParams } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import { MessageCircle, FileText, CheckCircle2, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
@@ -12,12 +12,23 @@ import { useProductQuoteCart, ProductCartLink, normalizeQuantity } from "@/compo
 export default function CategoryDetailPage() {
   const params = useParams<{ slug: string }>();
   const category = getProductCategoryBySlug(params.slug);
-  const rawProducts = getProductsByCategory(params.slug);
+  const rawProducts = useMemo(() => getProductsByCategory(params.slug), [params.slug]);
+  const [query, setQuery] = useState("");
+  const [brand, setBrand] = useState("");
+  const [subCategory, setSubCategory] = useState("");
+  const subCategories = useMemo(() => Array.from(new Set(rawProducts.flatMap(p => p.subCategory ? [p.subCategory] : []))).sort((a,b)=>a.localeCompare(b,"tr")), [rawProducts]);
+  const [page, setPage] = useState(1);
+  const pageSize = 24;
+  const brands = useMemo(() => Array.from(new Set(rawProducts.flatMap(p => p.brand ? [p.brand] : []))).sort(), [rawProducts]);
+  const filtered = useMemo(() => {
+    const q = query.trim().toLocaleLowerCase("tr-TR");
+    return rawProducts.filter(p => (!brand || p.brand === brand) && (!subCategory || p.subCategory === subCategory) && (!q || [p.name,p.brand,p.catalogCode,p.subCategory,p.description].filter(Boolean).join(" ").toLocaleLowerCase("tr-TR").includes(q)));
+  }, [rawProducts, query, brand, subCategory]);
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const currentPage = Math.min(page, pageCount);
+  const visibleProducts = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
 
-  // Sadece "Laboratuvar Cihazları" kategorisi Shopify mağazasına yönlendirilecek
-  const isLabDevices = (category?.title || "").toLowerCase().includes("cihaz");
-  const ikasStoreUrl = "https://bn4idp-ih.myshopify.com/";
 
   const { items, addItem, storageWarning } = useProductQuoteCart();
   const [addedProducts, setAddedProducts] = useState<Record<string, boolean>>({});
@@ -25,6 +36,7 @@ export default function CategoryDetailPage() {
 
   useEffect(() => {
     setAddedProducts({});
+    setQuery(""); setBrand(""); setSubCategory(""); setPage(1);
     return () => {
       Object.values(addedTimers.current).forEach(clearTimeout);
       addedTimers.current = {};
@@ -48,7 +60,6 @@ export default function CategoryDetailPage() {
   };
 
   if (!category) notFound();
-  if (isLabDevices) redirect(ikasStoreUrl);
 
   return (
     <div className="min-h-screen bg-slate-50/50 pb-20">
@@ -76,9 +87,19 @@ export default function CategoryDetailPage() {
 
       {/* Ürün listesi ve teklif sepeti */}
         <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          {rawProducts.length === 0 ? (
+          <div className="mb-6 flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-white p-4">
+            <label className="min-w-48 flex-1 text-sm font-medium text-slate-700">Ürün, marka veya katalog numarası
+              <input type="search" value={query} onChange={e => {setQuery(e.target.value);setPage(1);}} placeholder="Örn. DLAB, 025.01.100" className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2" />
+            </label>
+            {brands.length > 0 && <label className="text-sm font-medium text-slate-700">Marka
+              <select value={brand} onChange={e => {setBrand(e.target.value);setPage(1);}} className="mt-1 block rounded-lg border border-slate-300 px-3 py-2"><option value="">Tüm markalar</option>{brands.map(b => <option key={b} value={b}>{b}</option>)}</select>
+            </label>}
+            <label className="text-sm font-medium text-slate-700">Alt kategori<select value={subCategory} onChange={e=>{setSubCategory(e.target.value);setPage(1);}} className="mt-1 block max-w-full rounded-lg border border-slate-300 px-3 py-2"><option value="">Tümü</option>{subCategories.map(c=><option key={c} value={c}>{c}</option>)}</select></label>
+            <p role="status" className="py-2 text-sm text-slate-600">{filtered.length} ürün seçeneği</p>
+          </div>
+          {filtered.length === 0 ? (
             <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center">
-              <p className="text-slate-500">Bu kategoride henüz ürün bulunmuyor.</p>
+              <p className="text-slate-500">Aramanıza uygun ürün bulunamadı.</p>
               <Link
                 href="/urunler"
                 className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#db2775] hover:underline"
@@ -87,39 +108,46 @@ export default function CategoryDetailPage() {
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {rawProducts.map((product) => {
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+              {visibleProducts.map((product) => {
                 const qty = quantities[product.id] || 1;
                 const cartQuantity = items.find(item => item.id === product.id)?.quantity || 0;
                 const justAdded = !!addedProducts[product.id] && cartQuantity > 0;
                 const atLimit = cartQuantity >= 999999;
                 const whatsappUrl = `https://wa.me/905522207270?text=${encodeURIComponent(
-                  `Merhaba, ${qty} adet ${product.name} ürünü hakkında bilgi ve fiyat teklifi almak istiyorum.`
+                  `*YENİ ÜRÜN TEKLİF TALEBİ*\n\n*Ürün:* ${product.name}\n*Marka:* ${product.brand || "Belirtilmedi"}\n*Katalog No:* ${product.catalogCode || "Belirtilmedi"}\n*Miktar:* ${qty} ${product.packaging ? `satış birimi (${product.packaging})` : "adet"}\n\nFiyat ve teslimat süresi hakkında bilgi rica ederim.`
                 )}`;
 
                 return (
                   <div
                     key={product.id}
-                    className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:shadow-md"
+                    className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:shadow-md"
                   >
                     <div>
                       {/* Ürün Görseli */}
-                      <div className="relative mb-4 h-52 w-full overflow-hidden rounded-xl bg-slate-100 border border-slate-100">
-                        <Image
-                          src={product.image || "/images/placeholder.jpg"}
+                      <div className="relative mb-4 h-44 w-full overflow-hidden rounded-xl bg-slate-100 border border-slate-100">
+                        {product.image ? <Image
+                          src={product.image}
                           alt={product.name}
                           fill
-                          className="object-cover"
-                        />
+                          sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                          className="z-10 object-contain bg-white"
+                          unoptimized={product.image.startsWith("https://")}
+                          onError={e => { e.currentTarget.style.visibility = "hidden"; }}
+                        /> : null}
+                        <span className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center text-xs text-slate-500">Görsel henüz eklenmedi</span>
                       </div>
 
-                      <h3 className="font-display text-lg font-bold text-slate-900">
-                        {product.name}
+                      {(product.brand || product.catalogCode) && <p className="mb-1 text-xs font-semibold text-[#db2775]">{[product.brand,product.catalogCode].filter(Boolean).join(" · ")}</p>}
+                      <h3 className="font-display text-base font-bold text-slate-900">
+                        <Link className="hover:text-[#db2775]" href={`/urunler/detay/${encodeURIComponent(product.slug)}`}>{product.name}</Link>
                       </h3>
                       <p className="mt-2 text-sm text-slate-600 line-clamp-2">
                         {product.description}
                       </p>
 
+                      {product.packaging && <p className="mt-2 text-xs text-slate-500">Ambalaj: {product.packaging}</p>}
+                      {(product.imageNote || (product.source && product.source !== "Shopify CSV")) && <p className="mt-1 text-xs text-slate-500">{product.imageNote || "Katalog görseli ürün ailesini temsil edebilir."}</p>}
                       {/* Nedir / Neden Kullanılır */}
                       {(product.whatIsIt || product.whyUsed) && (
                         <div className="mt-4 rounded-xl bg-slate-50 p-3 text-xs text-slate-600 space-y-1.5 border border-slate-100">
@@ -141,6 +169,14 @@ export default function CategoryDetailPage() {
                               <span className="line-clamp-1">{feat}</span>
                             </div>
                           ))}
+                          {product.features.length > 3 && (
+                            <details className="pt-1 text-xs text-slate-700">
+                              <summary className="cursor-pointer font-medium text-[#db2775]">Diğer teknik özellikler</summary>
+                              <ul className="mt-2 space-y-1 pl-4 list-disc">
+                                {product.features.slice(3).map((feat, idx) => <li key={idx}>{feat}</li>)}
+                              </ul>
+                            </details>
+                          )}
                         </div>
                       )}
                     </div>
@@ -168,7 +204,7 @@ export default function CategoryDetailPage() {
                       </div>
 
                       {/* Butonlar: Teklif Sepetine Ekle + WhatsApp */}
-                      <div className="flex items-center gap-3">
+                      <div className="grid gap-2">
                         <button
                           type="button"
                           disabled={atLimit}
@@ -181,6 +217,7 @@ export default function CategoryDetailPage() {
                               category: product.categoryName,
                               quantity: qty,
                               image: product.image,
+                              catalogCode: product.catalogCode,
                             });
                             showAdded(product.id);
                           }}
@@ -196,10 +233,12 @@ export default function CategoryDetailPage() {
                           href={whatsappUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-center rounded-xl bg-emerald-600 p-2.5 text-white transition-colors hover:bg-emerald-700"
-                          title="WhatsApp ile Bilgi Al"
+                          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-emerald-700"
+                          title="WhatsApp ile Teklif Al"
+                          aria-label={`${product.name}: WhatsApp ile teklif al`}
                         >
-                          <MessageCircle className="h-5 w-5" />
+                          <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+                          Teklif Al
                         </a>
                       </div>
                     </div>
@@ -208,6 +247,11 @@ export default function CategoryDetailPage() {
               })}
             </div>
           )}
+          {pageCount > 1 && <nav aria-label="Ürün sayfaları" className="mt-8 flex items-center justify-center gap-4">
+            <button type="button" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)} className="rounded-lg border bg-white px-4 py-2 disabled:opacity-40">Önceki</button>
+            <span className="text-sm text-slate-600">{currentPage} / {pageCount}</span>
+            <button type="button" disabled={currentPage === pageCount} onClick={() => setPage(currentPage + 1)} className="rounded-lg border bg-white px-4 py-2 disabled:opacity-40">Sonraki</button>
+          </nav>}
         </section>
     </div>
   );

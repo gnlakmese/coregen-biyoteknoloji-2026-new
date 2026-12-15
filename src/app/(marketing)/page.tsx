@@ -1,3 +1,4 @@
+import { WishHome } from "@/components/campaign/wish-tree";
 import { About } from "@/components/sections/about";
 import { Hero } from "@/components/sections/hero";
 // Hizmetler ayrı sayfaya taşındığı için FeaturedServices burada yok
@@ -59,6 +60,7 @@ export default function HomePage() {
       {/* ================================================================== */}
 
       <Hero />
+      <WishHome />
       <ProductCategoriesShowcase />
       <WhyCoreGen />
       <ProcessTimeline />

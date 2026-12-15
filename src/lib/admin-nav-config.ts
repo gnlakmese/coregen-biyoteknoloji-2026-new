@@ -11,6 +11,7 @@ export type AdminNavItem = {
  * kapsam sadeleştirmesi).
  */
 export const adminNavItems: AdminNavItem[] = [
+  {label:"Yeni Yıl Kampanyası", href:"/admin/yeni-yil", icon:"BarChart3"},
   { label: "Profiller", href: "/admin/profiller", icon: "Users" },
   { label: "Teklifler & Talepler", href: "/admin/teklifler", icon: "FileText" },
   { label: "Mesajlaşma Sistemi", href: "/admin/mesajlar", icon: "Mail" },

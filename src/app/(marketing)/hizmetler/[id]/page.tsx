@@ -10,22 +10,22 @@ import { getServiceBySlug, getRelatedServices } from "@/content/services";
 
 const imageMap: Record<string, string> = {
   // Moleküler Biyoloji
-  "nukleik-asit-protein-izolasyonu": "nukleik asit-izolasyonu.jpg",
-  "primer-tasarimi": "primer-tasarimi.jpeg",
+  "nukleik-asit-protein-izolasyonu": "nukleik-asit-izolasyonu.jpg",
+  "primer-tasarimi": "primer-probe-ve-oligonukleotid-tasarımı-sentezi.webp",
   "jel-elektroforezi": "gel-elektroforezi.jpg",
   "nukleik-asitlerde-miktar-tayini": "miktar-tayini.jpeg",
   "pcr": "pcr-analizi.jpeg",
-  "rt-pcr": "rtpcr-analizi.jpeg",
+  "rt-pcr": "rt-pcr.jpeg",
   // Dizileme
   "sanger-dizileme": "sanger-dizileme.png",
   "wgs": "wgs-analizi.jpeg",
   "wes": "wes-analizi.jpeg",
   "targeted-sequencing": "targeted-seq-analizi.jpg",
-  "rna-seq": "rna seq.jpeg",
-  "shotgun-metagenomik": "shotgun-metagenomik-analizi.jpg",
-  "16s-rrna": "16s-rrna-amplicon-analizi.gif",
+  "rna-seq": "rna-seq.jpeg",
+  "shotgun-metagenomik": "shotgun-metagenome-analizi.jpg",
+  "16s-rrna": "16s-rrna-amplicon-dizileme-analizi.gif",
   // Protein
-  "western-blot": "western-bloth-analzi.jpeg",
+  "western-blot": "western bloth analzi.jpeg",
   "elisa": "elisa-analizi.jpeg",
   "rekombinant-protein-analizi": "rekombinant-protein-analizi.webp",
   // Biyoenformatik
@@ -38,15 +38,15 @@ const imageMap: Record<string, string> = {
   "biyoinformatik-raporlama": "bilimsel-raporlama.jpeg",
   "genomik-veri-analizi": "genomik-veri-analizi.jpeg",
   // Danışmanlık
-  "proje-danismanlik": "proje-ve-danismanlik.jpeg",
+  "proje-danismanlik": "proje-ve-danismanlik .jpeg",
   "yerinde-hizmet-modulu": "yerinde-hizmet-modulu.jpeg",
   "kurumsal-ve-akademik-egitimler": "kurumsal-akademik-egitimler.jpg",
   "deney-tasarimi": "deney-tasarimi.jpeg",
   "istatistiksel-analiz": "istatistik-analizi.png",
   "bilimsel-raporlama": "bilimsel-raporlama.jpeg",
-  "yayin-danismanligi": "yayin-danismanligi.jpeg",
+  "yayin-danismanligi": "yayın-danismanligi.jpeg",
   // Biyokimya & Patoloji
-  "oksidatif-stres-analizleri": "oksidatif-stress.jpeg",
+  "oksidatif-stres-analizleri": "oksidatif-stres.jpeg",
   "biyokimya-test-analizleri": "biyokimya-testleri.jpeg",
   "spesifik-test-analizleri": "spesifik-test-analizleri.webp",
   "elisa-test-analizleri": "elisa-analizi.jpeg",
@@ -88,7 +88,7 @@ export default function HizmetDetayPage() {
   }
 
   const exactImageName = imageMap[hizmet.slug] || `${hizmet.slug}.jpeg`;
-  const imagePath = `/images/hizmet-görselleri/${exactImageName}`;
+  const imagePath = `/hizmet görselleri/${exactImageName}`;
   const related = getRelatedServices(hizmet) || [];
 
   return (
@@ -144,13 +144,11 @@ export default function HizmetDetayPage() {
                 
                 <div className="flex flex-wrap gap-3 mt-6">
                   <a 
-                    href={`https://wa.me/905522207270?text=Merhaba,%20${hizmet.name}%20hizmeti%20için%20bilgi%20ve%20teklif%20almak%20istiyorum.`}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={`/teklif-sepeti?service=${encodeURIComponent(hizmet.slug)}`}
                     className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-xl font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-md"
                   >
                     <MessageCircle className="w-4 h-4" />
-                    Teklif İste (WhatsApp)
+                    Detaylı Teklif İste
                   </a>
 
                   <a 
@@ -305,13 +303,11 @@ export default function HizmetDetayPage() {
               
               <div className="flex justify-center gap-3">
                 <a 
-                  href={`https://wa.me/905522207270?text=Merhaba,%20${hizmet.name}%20hizmeti%20için%20özel%20teklif%20almak%20istiyorum.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`/teklif-sepeti?service=${encodeURIComponent(hizmet.slug)}`}
                   className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-xl font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/30"
                 >
                   <MessageCircle className="w-5 h-5" />
-                  WhatsApp ile Teklif İste
+                  Teklif Formunu Doldur
                 </a>
               </div>
             </section>
